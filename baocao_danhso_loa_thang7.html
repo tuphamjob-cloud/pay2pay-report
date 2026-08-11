@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    
+    <title>Báo Cáo Doanh Số Bán Loa Soundbox - Tháng 7/2026</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-primary: #f0f4f8;
+            --bg-card: #ffffff;
+            --border-color: #e2e8f0;
+            --border-glow: #0ea5e9;
+            
+            --accent-cyan: #0284c7;
+            --accent-blue: #2563eb;
+            --accent-indigo: #4f46e5;
+            --accent-emerald: #059669;
+            --accent-amber: #d97706;
+            
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            
+            --shadow-glow: 0 10px 25px -5px rgba(14, 165, 233, 0.1), 0 8px 10px -6px rgba(14, 165, 233, 0.05);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(14, 165, 233, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(37, 99, 235, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            padding: 24px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue), var(--accent-indigo));
+        }
+
+        .header-title-group { display: flex; flex-direction: column; gap: 6px; }
+
+        .header-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 4px 12px; border-radius: 20px;
+            background: rgba(14, 165, 233, 0.1); border: 1px solid rgba(14, 165, 233, 0.25);
+            color: var(--accent-cyan); font-size: 0.78rem; font-weight: 700;
+            text-transform: uppercase; width: fit-content;
+        }
+
+        h1 {
+            font-size: 1.75rem; font-weight: 800;
+            background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .header-subtitle { font-size: 0.9rem; color: var(--text-secondary); font-weight: 500; }
+
+        .header-actions { display: flex; gap: 12px; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 18px; border-radius: var(--radius-md);
+            font-size: 0.875rem; font-weight: 600; cursor: pointer;
+            transition: var(--transition); border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
+            color: #ffffff; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35); }
+
+        .btn-secondary {
+            background: #ffffff; color: var(--text-primary);
+            border-color: var(--border-color); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-secondary:hover { background: #f8fafc; border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+        /* ULTIMATE INTERACTIVE FILTER TOOLBAR */
+        .filter-toolbar {
+            background: var(--bg-card);
+            border: 2px solid var(--accent-cyan);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            display: flex; flex-direction: column; gap: 16px;
+            box-shadow: 0 8px 30px rgba(2, 132, 199, 0.15);
+            position: relative; z-index: 10;
+        }
+
+        .filter-toolbar-header {
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .filter-title {
+            font-size: 1rem; font-weight: 800; color: var(--accent-cyan); display: flex; align-items: center; gap: 10px;
+        }
+
+        .filter-controls-wrapper {
+            display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+        }
+
+        .select-filter-group {
+            display: flex; align-items: center; gap: 8px; background: #f8fafc;
+            padding: 6px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-color);
+        }
+
+        .select-filter-group label {
+            font-size: 0.825rem; font-weight: 700; color: var(--text-secondary);
+        }
+
+        .custom-select {
+            padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);
+            background: #ffffff; font-size: 0.85rem; font-weight: 700; color: var(--text-primary);
+            cursor: pointer; outline: none; transition: var(--transition);
+        }
+
+        .custom-select:focus { border-color: var(--accent-cyan); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2); }
+
+        .filter-chips { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+        .filter-chip {
+            padding: 8px 16px; border-radius: 20px; font-size: 0.825rem; font-weight: 700; cursor: pointer;
+            background: #ffffff; border: 1px solid var(--border-color); color: var(--text-secondary);
+            transition: var(--transition); display: flex; align-items: center; gap: 6px; user-select: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        .filter-chip:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); background: #f0f9ff; }
+
+        .filter-chip.active {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)) !important;
+            color: #ffffff !important; border-color: transparent !important; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4) !important;
+        }
+
+        .reset-filter-btn {
+            font-size: 0.825rem; font-weight: 800; color: #ffffff; background: #ef4444;
+            border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px; transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .reset-filter-btn:hover { background: #dc2626; transform: translateY(-1px); }
+
+        /* FILTER STATUS ALERT BANNER */
+        .filter-status-banner {
+            display: flex; background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(37, 99, 235, 0.12));
+            border: 1.5px solid var(--accent-cyan); border-radius: var(--radius-md); padding: 14px 20px;
+            font-size: 0.9rem; font-weight: 700; color: var(--accent-cyan);
+            align-items: center; justify-content: space-between; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
+        }
+
+        /* KPI CARDS */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex; flex-direction: column; gap: 14px;
+            transition: var(--transition); box-shadow: var(--shadow-glow);
+        }
+
+        .kpi-card:hover { transform: translateY(-3px); border-color: var(--accent-cyan); }
+
+        .kpi-card-header { display: flex; justify-content: space-between; align-items: center; }
+
+        .kpi-icon {
+            width: 44px; height: 44px; border-radius: var(--radius-md);
+            display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+        }
+
+        .kpi-icon.cyan { background: rgba(2, 132, 199, 0.1); color: var(--accent-cyan); }
+        .kpi-icon.emerald { background: rgba(5, 150, 105, 0.1); color: var(--accent-emerald); }
+        .kpi-icon.amber { background: rgba(217, 119, 6, 0.1); color: var(--accent-amber); }
+        .kpi-icon.indigo { background: rgba(79, 70, 229, 0.1); color: var(--accent-indigo); }
+        .kpi-icon.blue { background: rgba(37, 99, 235, 0.1); color: var(--accent-blue); }
+
+        .kpi-title { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .kpi-value-group { display: flex; align-items: baseline; gap: 10px; }
+
+        .kpi-value { font-size: 1.85rem; font-weight: 800; color: var(--text-primary); transition: var(--transition); }
+
+        .kpi-badge { font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 12px; }
+        .kpi-badge.positive { background: rgba(5, 150, 105, 0.1); color: var(--accent-emerald); }
+        .kpi-badge.neutral { background: rgba(2, 132, 199, 0.1); color: var(--accent-cyan); }
+
+        .kpi-subtext { font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; font-weight: 500; }
+
+        /* CHARTS GRID */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+
+        .chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex; flex-direction: column; gap: 18px; box-shadow: var(--shadow-glow);
+        }
+
+        .col-span-8 { grid-column: span 8; }
+        .col-span-6 { grid-column: span 6; }
+        .col-span-4 { grid-column: span 4; }
+        .col-span-3 { grid-column: span 3; }
+        .col-span-12 { grid-column: span 12; }
+        @media (max-width: 1024px) { 
+            .col-span-8, .col-span-6, .col-span-4, .col-span-3 { grid-column: span 12; } 
+        }
+
+        .chart-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-bottom: 12px; border-bottom: 1px solid var(--border-color);
+        }
+
+        .chart-title { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 10px; }
+        .chart-title i { color: var(--accent-cyan); }
+
+        /* INTERACTIVE BAR CHART */
+        .sales-bar-container {
+            display: flex; flex-direction: column; gap: 18px; width: 100%; padding: 4px 0;
+        }
+
+        .sales-bar-row {
+            display: flex; flex-direction: column; gap: 8px; cursor: pointer; padding: 10px 14px; border-radius: var(--radius-md);
+            transition: var(--transition); border: 1.5px solid transparent; background: #ffffff;
+        }
+
+        .sales-bar-row:hover {
+            background: #f0f9ff; border-color: var(--accent-cyan); transform: translateX(4px);
+        }
+
+        .sales-bar-row.selected {
+            background: rgba(2, 132, 199, 0.08) !important; border-color: var(--accent-cyan) !important;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.2) !important;
+        }
+
+        .sales-bar-row.dimmed {
+            opacity: 0.35; filter: grayscale(50%);
+        }
+
+        .sales-bar-info {
+            display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem;
+        }
+
+        .sales-bar-name {
+            font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px;
+        }
+
+        .sales-bar-stats {
+            display: flex; gap: 16px; font-size: 0.8rem; font-weight: 600;
+        }
+
+        .stat-badge-total { color: var(--accent-blue); }
+        .stat-badge-july { color: var(--accent-emerald); }
+
+        .double-bar-wrapper {
+            display: flex; flex-direction: column; gap: 6px; background: #f8fafc;
+            padding: 8px 12px; border-radius: var(--radius-md); border: 1px solid var(--border-color);
+        }
+
+        .single-bar-line {
+            display: flex; align-items: center; gap: 12px; width: 100%;
+        }
+
+        .bar-label-tag {
+            width: 90px; font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;
+        }
+
+        .bar-track-outer {
+            flex: 1; height: 14px; background: #e2e8f0; border-radius: 7px; overflow: hidden; position: relative;
+        }
+
+        .bar-inner-fill {
+            height: 100%; border-radius: 7px; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); position: relative;
+        }
+
+        .bar-inner-fill.total-fill {
+            background: linear-gradient(90deg, #0284c7, #2563eb);
+        }
+
+        .bar-inner-fill.july-fill {
+            background: linear-gradient(90deg, #059669, #10b981);
+        }
+
+        .bar-val-text {
+            width: 60px; font-size: 0.825rem; font-weight: 800; text-align: right; font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* BEAUTIFUL MULTI-LINE TIMELINE CHART STYLES & Y-AXIS (NO DISTORTION) */
+        .timeline-legend {
+            display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 4px;
+        }
+
+        .timeline-legend-item {
+            display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);
+            cursor: pointer; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border-color);
+            transition: var(--transition); background: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .timeline-legend-item:hover {
+            background: #f0f9ff; border-color: var(--accent-cyan);
+        }
+
+        .timeline-legend-dot {
+            width: 10px; height: 10px; border-radius: 50%; display: inline-block;
+        }
+
+        .timeline-pic-line {
+            transition: stroke-width 0.3s ease, opacity 0.3s ease;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .timeline-pic-line.dimmed {
+            opacity: 0.12 !important; stroke-width: 1.2px !important;
+        }
+
+        .timeline-pic-line.highlighted {
+            stroke-width: 4px !important; opacity: 1 !important;
+        }
+
+        /* Y-Axis HTML Absolute Labels Container (Prevents scale distortion) */
+        .timeline-y-axis-labels {
+            position: absolute; left: 10px; top: 15px; width: 35px; height: 170px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            align-items: flex-end; font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem; font-weight: 700; color: var(--text-muted);
+            pointer-events: none; z-index: 5;
+        }
+
+        .timeline-y-label-unit {
+            position: absolute; left: 52px; top: -5px; font-size: 0.72rem;
+            font-weight: 800; color: var(--accent-cyan); pointer-events: none;
+            z-index: 5; background: #ffffff; padding: 2px 6px; border-radius: 4px;
+            border: 1px solid var(--border-color); box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        /* HOVER POPUP TOOLTIP */
+        .timeline-popup-tooltip {
+            position: absolute; display: none; background: rgba(15, 23, 42, 0.92); color: #ffffff;
+            padding: 14px 18px; border-radius: 12px; font-size: 0.825rem; font-weight: 600;
+            pointer-events: none; box-shadow: 0 10px 30px rgba(0,0,0,0.35); z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.15); min-width: 280px;
+            backdrop-filter: blur(8px);
+        }
+
+        .popup-header {
+            font-size: 0.9rem; font-weight: 800; color: var(--border-glow); padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.15); margin-bottom: 8px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .popup-row {
+            display: flex; justify-content: space-between; align-items: center; padding: 4px 0;
+        }
+
+        .popup-pic-name { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+
+        /* INTERACTIVE DONUT SVG CHART */
+        .donut-wrapper {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 10px 0;
+        }
+
+        .donut-svg-container {
+            position: relative; width: 180px; height: 180px; cursor: pointer;
+        }
+
+        .donut-segment {
+            transition: transform 0.3s ease, stroke-width 0.3s ease;
+            transform-origin: 50% 50%;
+        }
+
+        .donut-segment:hover { stroke-width: 7.5; }
+
+        .donut-center-text {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            text-align: center; display: flex; flex-direction: column; align-items: center; pointer-events: none;
+        }
+
+        .donut-center-num { font-size: 1.8rem; font-weight: 800; color: var(--text-primary); }
+        .donut-center-lbl { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+
+        .chart-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; width: 100%; }
+
+        .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; cursor: pointer; padding: 4px 8px; border-radius: var(--radius-sm); transition: var(--transition); }
+        .legend-item:hover { background: #f1f5f9; color: var(--accent-blue); }
+        .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+        /* MONTHLY DISTRIBUTION CHART STYLES */
+        .monthly-rect-bar {
+            transition: var(--transition);
+        }
+        .monthly-rect-bar:hover {
+            opacity: 0.85;
+            filter: brightness(1.15);
+        }
+        .monthly-rect-bar.selected {
+            stroke: #0f172a;
+            stroke-width: 1.5px;
+            filter: brightness(1.25);
+        }
+        .monthly-rect-bar.dimmed {
+            opacity: 0.25;
+            filter: grayscale(40%);
+        }
+
+        /* LEADERBOARD SECTION */
+        .leaderboard-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px; display: flex; flex-direction: column; gap: 20px; box-shadow: var(--shadow-glow);
+        }
+
+        .sales-cards-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;
+        }
+
+        .sales-card {
+            background: #f8fafc;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px; display: flex; flex-direction: column; gap: 16px;
+            transition: var(--transition); cursor: pointer;
+        }
+
+        .sales-card:hover {
+            background: #ffffff; border-color: var(--accent-cyan); transform: translateY(-3px);
+            box-shadow: 0 10px 20px -5px rgba(2, 132, 199, 0.15);
+        }
+
+        .sales-card.selected {
+            border-color: var(--accent-blue) !important; background: #ffffff !important; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25) !important;
+        }
+
+        .sales-card.dimmed {
+            opacity: 0.35; filter: grayscale(50%);
+        }
+
+        .sales-card.top1 {
+            border-color: rgba(217, 119, 6, 0.4);
+            background: linear-gradient(145deg, rgba(254, 243, 199, 0.6), #ffffff);
+        }
+
+        .sales-card-header { display: flex; align-items: center; gap: 14px; }
+
+        .avatar-box {
+            width: 46px; height: 46px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 1.1rem; color: #ffffff; position: relative;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
+        }
+
+        .rank-tag {
+            position: absolute; top: -4px; right: -4px;
+            width: 22px; height: 22px; border-radius: 50%;
+            background: var(--accent-amber); color: #ffffff;
+            font-size: 0.7rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .sales-info { display: flex; flex-direction: column; flex: 1; }
+        .sales-name { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
+        .sales-role { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+
+        .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--accent-cyan); text-align: right; }
+
+        .sales-metrics-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+            background: #ffffff; padding: 10px; border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color); text-align: center;
+        }
+
+        .metric-item-val { font-size: 0.95rem; font-weight: 800; }
+        .metric-item-lbl { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+
+        .progress-track { height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue)); border-radius: 3px; transition: width 0.6s ease; }
+
+        footer { text-align: center; padding: 20px; color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--border-color); font-weight: 500; }
+
+        @media print {
+            body { background: #fff; color: #000; padding: 0; }
+            .header-actions, .filter-toolbar, .filter-status-banner { display: none !important; }
+            .kpi-card, .chart-card, header, .leaderboard-section { background: #fff !important; border: 1px solid #ddd !important; color: #000 !important; box-shadow: none !important; }
+            h1, .kpi-value, .sales-name { color: #000 !important; -webkit-text-fill-color: initial !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-title-group">
+            <div class="header-badge"><i class="fa-solid fa-bolt"></i> Pay2Pay Soundbox - Sales Report</div>
+            <h1>BÁO CÁO DOANH SỐ BÁN LOA SOUNDBOX</h1>
+            <p class="header-subtitle">Thống kê chi tiết tình hình triển khai, bàn giao & onboarded loa MD711 của đội ngũ Sales</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-secondary" onclick="window.print()"><i class="fa-solid fa-print"></i> In / Xuất PDF</button>
+            <button class="btn btn-primary" onclick="exportCSV()"><i class="fa-solid fa-download"></i> Xuất CSV Data</button>
+        </div>
+    </header>
+
+    <!-- ULTIMATE INTERACTIVE FILTER TOOLBAR -->
+    <div class="filter-toolbar">
+        <div class="filter-toolbar-header">
+            <div class="filter-title">
+                <i class="fa-solid fa-filter" style="font-size:1.1rem;"></i> BỘ LỌC DỮ LIỆU TƯƠNG TÁC:
+            </div>
+            <button class="reset-filter-btn" id="reset-filter-btn" onclick="resetAllFilters()" style="display:none;">
+                <i class="fa-solid fa-rotate-left"></i> Bỏ Lọc (Hiển Thị Tất Cả)
+            </button>
+        </div>
+
+        <div class="filter-controls-wrapper">
+            <!-- Dropdown Select 1: Sales PIC -->
+            <div class="select-filter-group">
+                <label for="select-pic"><i class="fa-solid fa-user-tie"></i> Chọn Sales:</label>
+                <select id="select-pic" class="custom-select" onchange="setPicFilter(this.value)">
+                    <option value="ALL">-- Tất Cả 4 Sales --</option>
+                    <option value="Nguyễn Hữu Tuyến">Nguyễn Hữu Tuyến (60 Loa)</option>
+                    <option value="Lê Quang Tấn Phát">Lê Quang Tấn Phát (52 Loa)</option>
+                    <option value="Võ Thanh Tú">Võ Thanh Tú (51 Loa)</option>
+                    <option value="Huỳnh Nguyên Bảo">Huỳnh Nguyên Bảo (35 Loa)</option>
+                </select>
+            </div>
+
+            <!-- Dropdown Select 2: Package -->
+            <div class="select-filter-group">
+                <label for="select-pkg"><i class="fa-solid fa-box-open"></i> Gói Bán:</label>
+                <select id="select-pkg" class="custom-select" onchange="setPkgFilter(this.value)">
+                    <option value="ALL">-- Tất Cả Gói Bán --</option>
+                    <option value="Tặng miễn phí">Tặng Miễn Phí (212 Loa)</option>
+                    <option value="Bán đứt">Bán Đứt (3 Loa)</option>
+                </select>
+            </div>
+
+            <!-- Dropdown Select 3: Month -->
+            <div class="select-filter-group">
+                <label for="select-month"><i class="fa-solid fa-calendar"></i> Chọn Thời Gian:</label>
+                <select id="select-month" class="custom-select" onchange="setMonthFilter(this.value)">
+                    <option value="ALL">-- Tất Cả Thời Gian --</option>
+                    <option value="6">Tháng 6/2026</option>
+                    <option value="7">Tháng 7/2026</option>
+                    <option value="8">Tháng 8/2026</option>
+                    <option value="NONE">Chưa active</option>
+                </select>
+            </div>
+
+            <!-- Quick Chips -->
+            <div class="filter-chips">
+                <div class="filter-chip active" id="chip-all-pic" onclick="setPicFilter('ALL')">
+                    <i class="fa-solid fa-users"></i> Tất Cả
+                </div>
+                <div class="filter-chip" id="chip-pic-1" onclick="setPicFilter('Nguyễn Hữu Tuyến')">N. Hữu Tuyến</div>
+                <div class="filter-chip" id="chip-pic-2" onclick="setPicFilter('Lê Quang Tấn Phát')">L. Q. Tấn Phát</div>
+                <div class="filter-chip" id="chip-pic-3" onclick="setPicFilter('Võ Thanh Tú')">Võ Thanh Tú</div>
+                <div class="filter-chip" id="chip-pic-4" onclick="setPicFilter('Huỳnh Nguyên Bảo')">H. Nguyên Bảo</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILTER STATUS BANNER -->
+    <div class="filter-status-banner" id="filter-banner" style="display:none;">
+        <span id="filter-banner-text"><i class="fa-solid fa-circle-info"></i> Đang hiển thị tất cả 215 thiết bị Onboarded</span>
+        <button class="reset-filter-btn" onclick="resetAllFilters()" style="display:inline-flex; font-size:0.75rem; padding:4px 12px;">
+            <i class="fa-solid fa-xmark"></i> Bỏ lọc
+        </button>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-card-header">
+                <span class="kpi-title">Tổng Loa Bàn Giao</span>
+                <div class="kpi-icon cyan"><i class="fa-solid fa-bullhorn"></i></div>
+            </div>
+            <div class="kpi-value-group">
+                <span class="kpi-value" id="kpi-total">234</span>
+                <span class="kpi-badge neutral">100% MD711</span>
+            </div>
+            <div class="kpi-subtext"><i class="fa-solid fa-check-circle" style="color:var(--accent-cyan)"></i> <span>Tất cả thiết bị Onboarded</span></div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-card-header">
+                <span class="kpi-title" id="kpi-active-title">Onboarded Tháng 7</span>
+                <div class="kpi-icon emerald"><i class="fa-solid fa-circle-check"></i></div>
+            </div>
+            <div class="kpi-value-group">
+                <span class="kpi-value" id="kpi-active">185</span>
+                <span class="kpi-badge positive" id="kpi-active-pct">79.1%</span>
+            </div>
+            <div class="kpi-subtext"><i class="fa-solid fa-chart-line" style="color:var(--accent-emerald)"></i> <span id="kpi-active-subtext">Onboarded thành công T7</span></div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-card-header">
+                <span class="kpi-title">Top Sales Champion</span>
+                <div class="kpi-icon amber"><i class="fa-solid fa-trophy"></i></div>
+            </div>
+            <div class="kpi-value-group">
+                <span class="kpi-value" style="font-size: 1.3rem;" id="kpi-top-sales">Nguyễn Hữu Tuyến</span>
+                <span class="kpi-badge positive" id="kpi-top-sales-val">60 Loa</span>
+            </div>
+            <div class="kpi-subtext"><i class="fa-solid fa-award" style="color:var(--accent-amber)"></i> <span>Dẫn đầu sản lượng bàn giao</span></div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-card-header">
+                <span class="kpi-title">Gói Bán Đứt</span>
+                <div class="kpi-icon indigo"><i class="fa-solid fa-tag"></i></div>
+            </div>
+            <div class="kpi-value-group">
+                <span class="kpi-value" id="kpi-outright">3</span>
+                <span class="kpi-badge neutral" id="kpi-free">231 Miễn Phí</span>
+            </div>
+            <div class="kpi-subtext"><i class="fa-solid fa-box" style="color:var(--accent-indigo)"></i> <span>Gói tặng miễn phí chiếm đa số</span></div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-card-header">
+                <span class="kpi-title" id="kpi-rate-title">Tỷ Lệ Onboarded T7</span>
+                <div class="kpi-icon blue"><i class="fa-solid fa-bolt"></i></div>
+            </div>
+            <div class="kpi-value-group">
+                <span class="kpi-value" id="kpi-rate-pct">79.1%</span>
+                <span class="kpi-badge positive">High Onboarded</span>
+            </div>
+            <div class="kpi-subtext"><i class="fa-solid fa-circle-nodes" style="color:var(--accent-blue)"></i> <span id="kpi-rate-sub">185/234 thiết bị Onboarded</span></div>
+        </div>
+    </div>
+
+    <!-- CHARTS GRID -->
+    <div class="charts-grid">
+
+        <!-- Row 2 Chart 1: Sản Lượng Bán & Onboarded Theo Sales PIC (col-span-8) -->
+        <div class="chart-card col-span-8">
+            <div class="chart-header">
+                <div class="chart-title"><i class="fa-solid fa-chart-column"></i> <span id="sales-chart-title">Sản Lượng Bán & Onboarded Theo Sales PIC</span></div>
+                <div class="chart-legend">
+                    <div class="legend-item"><span class="legend-dot" style="background:var(--accent-blue)"></span> Tổng Tích Lũy</div>
+                    <div class="legend-item"><span class="legend-dot" style="background:var(--accent-emerald)"></span> <span id="sales-bar-legend-lbl">Onboarded Tháng 7</span></div>
+                </div>
+            </div>
+            <div id="sales-pic-bars" class="sales-bar-container">
+                
+    <div class="sales-bar-row" id="bar-row-Nguyễn-Hữu-Tuyến" data-pic="Nguyễn Hữu Tuyến" onclick="setPicFilter('Nguyễn Hữu Tuyến')">
+        <div class="sales-bar-info">
+            <span class="sales-bar-name">
+                <i class="fa-solid fa-user-tie" style="color:var(--accent-blue); font-size:0.85rem;"></i>
+                Nguyễn Hữu Tuyến
+            </span>
+            <span class="sales-bar-stats">
+                <span class="stat-badge-total">Tổng: <b id="bar-total-val-Nguyễn-Hữu-Tuyến">63</b> Loa</span>
+                <span class="stat-badge-july"><span id="bar-july-lbl-Nguyễn-Hữu-Tuyến">Onboarded T7</span>: <b id="bar-july-val-Nguyễn-Hữu-Tuyến">52</b> Loa</span>
+            </span>
+        </div>
+        <div class="double-bar-wrapper">
+            <div class="single-bar-line">
+                <span class="bar-label-tag">Tích lũy</span>
+                <div class="bar-track-outer">
+                    <div class="bar-inner-fill total-fill" id="bar-fill-total-Nguyễn-Hữu-Tuyến" style="width: 97%;"></div>
+                </div>
+                <span class="bar-val-text" id="bar-txt-total-Nguyễn-Hữu-Tuyến" style="color:var(--accent-blue);">63</span>
+            </div>
+            <div class="single-bar-line">
+                <span class="bar-label-tag" id="bar-label-tag-Nguyễn-Hữu-Tuyến">Onboarded T7</span>
+                <div class="bar-track-outer">
+                    <div class="bar-inner-fill july-fill" id="bar-fill-july-Nguyễn-Hữu-Tuyến" style="width: 80%;"></div>
+                </div>
+                <span class="bar-val-text" id="bar-txt-july-Nguyễn-Hữu-Tuyến" style="color:var(--accent-emerald);">52</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="sales-bar-row" id="bar-row-Lê-Quang-Tấn-Phát" data-pic="Lê Quang Tấn Phát" onclick="setPicFilter('Lê Quang Tấn Phát')">
+        <div class="sales-bar-info">
+            <span class="sales-bar-name">
+                <i class="fa-solid fa-user-tie" style="color:var(--accent-blue); font-size:0.85rem;"></i>
+                Lê Quang Tấn Phát
+            </span>
+            <span class="sales-bar-stats">
+                <span class="stat-badge-total">Tổng: <b id="bar-total-val-Lê-Quang-Tấn-Phát">58</b> Loa</span>
+                <span class="stat-badge-july"><span id="bar-july-lbl-Lê-Quang-Tấn-Phát">Onboarded T7</span>: <b id="bar-july-val-Lê-Quang-Tấn-Phát">42</b> Loa</span>
+            </span>
+        </div>
+        <div class="double-bar-wrapper">
+            <div class="single-bar-line">
+                <span class="bar-label-tag">Tích lũy</span>
+                <div class="bar-track-outer">
+                    <div class="bar-inner-fill total-fill" id="bar-fill-total-Lê-Quang-Tấn-Phát" style="width: 89%;"></div>
+                </div>
+                <span class="bar-val-text" id="bar-txt-total-Lê-Quang-Tấn-Phát" style="color:var(--accent-blue);">58</span>
+            </div>
+            <div class="single-bar-line">
+                <span class="bar-label-tag" id="bar-label-tag-Lê-Quang-Tấn-Phát">Onboarded T7</span>
+                <div class="bar-track-outer">
+                    <div class="bar-inner-fill july-fill" id="bar-fill-july-Lê-Quang-Tấn-Phát" style="width: 65%;"></div>
+                </div>
+                <span class="bar-val-text" id="bar-txt-july-Lê-Quang-Tấn-Phát" style="color:var(--accent-emerald);">42</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="sales-bar-row" id="bar-row-Võ-Thanh-Tú" data-pic="Võ Thanh Tú" onclick="setPicFilter('Võ Thanh Tú')">
+        <div class="sales-bar-info">
+            <span class="sales-bar-name">
+                <i class="fa-solid fa-user-tie" style="color:var(--accent-blue); font-size:0.85rem;"></i>
+                Võ Thanh Tú
+            </span>
+            <span class="sales-bar-stats">
+                <span class="stat-badge-total">Tổng: <b id="bar-total-val-Võ-Thanh-Tú">52</b> Loa</span>
+                <span class="stat-badge-july"><span id="bar-july-lbl-Võ-Thanh-Tú">Onboarded T7</span>: <b id="bar-july-val-Võ-Thanh-Tú">45</b> Loa</span>
+            </span>
+        </div>
+        <div class="double-bar-wrapper">
+            <div class="single-bar-line">
+                <span class="bar-label-tag">Tích lũy</span>
+                <div class="bar-track-outer">
+                    <div class="bar-inner-fill total-fill" id="bar-fill-total-Võ-Thanh-Tú" style="width: 80%;"></div>
+                </div>
+                <span class="bar-val-text" id="bar-txt-total-Võ-Thanh-Tú" style="color:var(--accent-blue);">52</span>
+            </div>
+            <div class="single-bar-line">
+                <span class="bar-label-tag" id="bar-label-tag-Võ-Thanh-Tú">Onboarded T7</span>
+                <div class="bar-track-outer">
+                    <div class="bar-inner-fill july-fill" id="bar-fill-july-Võ-Thanh-Tú" style="width: 69%;"></div>
+                </div>
+                <span class="bar-val-text" id="bar-txt-july-Võ-Thanh-Tú" style="color:var(--accent-emerald);">45</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="sales-bar-row" id="bar-row-Huỳnh-Nguyên-Bảo" data-pic="Huỳnh Nguyên Bảo" onclick="setPicFilter('Huỳnh Nguyên Bảo')">
+        <div class="sales-bar-info">
+            <span class="sales-bar-name">
+                <i class="fa-solid fa-user-tie" style="color:var(--accent-blue); font-size:0.85rem;"></i>
+                Huỳnh Nguyên Bảo
+            </span>
+            <span class="sales-bar-stats">
+                <span class="stat-badge-total">Tổng: <b id="bar-total-val-Huỳnh-Nguyên-Bảo">42</b> Loa</span>
+                <span class="stat-badge-july"><span id="bar-july-lbl-Huỳnh-Nguyên-Bảo">Onboarded T7</span>: <b id="bar-july-val-Huỳnh-Nguyên-Bảo">33</b> Loa</span>
+            </span>
+        </div>
+        <div class="double-bar-wrapper">
+            <div class="single-bar-line">
+                <span class="bar-label-tag">Tích lũy</span>
+                <div class="bar-track-outer">
+                    <div class="bar-inner-fill total-fill" id="bar-fill-total-Huỳnh-Nguyên-Bảo" style="width: 65%;"></div>
+                </div>
+                <span class="bar-val-text" id="bar-txt-total-Huỳnh-Nguyên-Bảo" style="color:var(--accent-blue);">42</span>
+            </div>
+            <div class="single-bar-line">
+                <span class="bar-label-tag" id="bar-label-tag-Huỳnh-Nguyên-Bảo">Onboarded T7</span>
+                <div class="bar-track-outer">
+                    <div class="bar-inner-fill july-fill" id="bar-fill-july-Huỳnh-Nguyên-Bảo" style="width: 51%;"></div>
+                </div>
+                <span class="bar-val-text" id="bar-txt-july-Huỳnh-Nguyên-Bảo" style="color:var(--accent-emerald);">33</span>
+            </div>
+        </div>
+    </div>
+    
+            </div>
+        </div>
+
+        <!-- Row 2 Chart 2: Donut Chart (col-span-4) -->
+        <div class="chart-card col-span-4">
+            <div class="chart-header">
+                <div class="chart-title"><i class="fa-solid fa-pie-chart"></i> <span id="donut-chart-title">Cơ Cấu Gói Bán Loa</span></div>
+            </div>
+            <div class="donut-wrapper">
+                <div class="donut-svg-container">
+                    <svg width="180" height="180" viewBox="0 0 42 42" class="donut">
+                        <circle class="donut-hole" cx="21" cy="21" r="15.91549430918954" fill="transparent"></circle>
+                        <circle class="donut-ring" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#e2e8f0" stroke-width="5"></circle>
+                        <circle id="donut-seg-free" class="donut-segment" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="var(--accent-cyan)" stroke-width="5" stroke-dasharray="98.6 1.4" stroke-dashoffset="25" onclick="setPkgFilter('Tặng miễn phí')"></circle>
+                        <circle id="donut-seg-outright" class="donut-segment" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="var(--accent-amber)" stroke-width="5" stroke-dasharray="1.4 98.6" stroke-dashoffset="26.4" onclick="setPkgFilter('Bán đứt')"></circle>
+                    </svg>
+                    <div class="donut-center-text">
+                        <span class="donut-center-num" id="donut-num">234</span>
+                        <span class="donut-center-lbl" id="donut-lbl">Tổng Loa</span>
+                    </div>
+                </div>
+                <div class="chart-legend" style="margin-top:10px;">
+                    <div class="legend-item" onclick="setPkgFilter('Tặng miễn phí')"><span class="legend-dot" style="background:var(--accent-cyan)"></span> Tặng Miễn Phí (<b id="donut-free-val">231</b>)</div>
+                    <div class="legend-item" onclick="setPkgFilter('Bán đứt')"><span class="legend-dot" style="background:var(--accent-amber)"></span> Bán Đứt (<b id="donut-outright-val">3</b>)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 3 Chart 3: Monthly Speaker Distribution Column Chart (col-span-6) -->
+        <div class="chart-card col-span-6">
+            <div class="chart-header">
+                <div class="chart-title"><i class="fa-solid fa-calendar-days"></i> <span id="monthly-chart-title">Phân Bổ Số Lượng Loa Theo Tháng</span></div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:10px 0;">
+                <svg width="100%" height="160" viewBox="0 0 400 160" preserveAspectRatio="none" id="monthly-bar-svg" style="overflow:visible;">
+                    <!-- Grid Lines -->
+                    <line x1="40" y1="20" x2="380" y2="20" stroke="#f1f5f9" stroke-width="1"/>
+                    <line x1="40" y1="65" x2="380" y2="65" stroke="#f1f5f9" stroke-width="1"/>
+                    <line x1="40" y1="110" x2="380" y2="110" stroke="#f1f5f9" stroke-width="1"/>
+                    <line x1="40" y1="130" x2="380" y2="130" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                    <text x="30" y="24" font-size="9" font-weight="700" fill="#64748b" text-anchor="end">180</text>
+                    <text x="30" y="69" font-size="9" font-weight="700" fill="#64748b" text-anchor="end">90</text>
+                    <text x="30" y="114" font-size="9" font-weight="700" fill="#64748b" text-anchor="end">20</text>
+                    <text x="30" y="134" font-size="9" font-weight="700" fill="#64748b" text-anchor="end">0</text>
+
+                    <!-- Bars (Calculated from max 180 height scale) -->
+                    <rect id="month-bar-6" x="65" y="120.8" width="40" height="9.2" rx="4" fill="url(#grad-blue)" class="monthly-rect-bar" style="cursor:pointer; transition:all 0.3s;" onclick="setMonthFilter('6')"/>
+                    <text id="month-txt-6" x="85" y="115" font-size="9" font-weight="800" fill="var(--accent-blue)" text-anchor="middle">15</text>
+
+                    <rect id="month-bar-7" x="150" y="20" width="40" height="110" rx="4" fill="url(#grad-cyan)" class="monthly-rect-bar" style="cursor:pointer; transition:all 0.3s;" onclick="setMonthFilter('7')"/>
+                    <text id="month-txt-7" x="170" y="14" font-size="9" font-weight="800" fill="var(--accent-cyan)" text-anchor="middle">183</text>
+
+                    <rect id="month-bar-8" x="235" y="120.2" width="40" height="9.8" rx="4" fill="url(#grad-emerald)" class="monthly-rect-bar" style="cursor:pointer; transition:all 0.3s;" onclick="setMonthFilter('8')"/>
+                    <text id="month-txt-8" x="255" y="115" font-size="9" font-weight="800" fill="var(--accent-emerald)" text-anchor="middle">16</text>
+
+                    <rect id="month-bar-none" x="320" y="129.4" width="40" height="0.6" rx="2" fill="url(#grad-slate)" class="monthly-rect-bar" style="cursor:pointer; transition:all 0.3s;" onclick="setMonthFilter('NONE')"/>
+                    <text id="month-txt-none" x="340" y="124" font-size="9" font-weight="800" fill="#64748b" text-anchor="middle">1</text>
+
+                    <defs>
+                        <linearGradient id="grad-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#3b82f6"/>
+                            <stop offset="100%" stop-color="#1d4ed8"/>
+                        </linearGradient>
+                        <linearGradient id="grad-cyan" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#0ea5e9"/>
+                            <stop offset="100%" stop-color="#0369a1"/>
+                        </linearGradient>
+                        <linearGradient id="grad-emerald" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#10b981"/>
+                            <stop offset="100%" stop-color="#047857"/>
+                        </linearGradient>
+                        <linearGradient id="grad-slate" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#94a3b8"/>
+                            <stop offset="100%" stop-color="#475569"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <!-- Labels Axis -->
+                <div style="width:100%; display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-secondary); font-weight:700; padding:0 15px 0 45px; pointer-events:none;">
+                    <span>Tháng 6</span>
+                    <span>Tháng 7</span>
+                    <span>Tháng 8</span>
+                    <span>Khác / Trống</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 3 Chart 4: WoW Tăng Trưởng Chart (col-span-6) -->
+        <div class="chart-card col-span-6">
+            <div class="chart-header">
+                <div class="chart-title"><i class="fa-solid fa-chart-line"></i> <span id="wow-chart-title">So sánh tăng giảm week on week</span></div>
+            </div>
+            <div style="display:flex; gap:16px; padding:10px 0; align-items:stretch; height:180px;">
+                <!-- SVG column chart W26 to W32 -->
+                <div style="flex: 1.6; position:relative;">
+                    <svg width="100%" height="100%" viewBox="0 0 400 160" preserveAspectRatio="none" id="wow-bar-svg" style="overflow:visible;">
+                        <!-- Grid Lines -->
+                        <line x1="40" y1="20" x2="380" y2="20" stroke="#f1f5f9" stroke-width="1"/>
+                        <line x1="40" y1="65" x2="380" y2="65" stroke="#f1f5f9" stroke-width="1"/>
+                        <line x1="40" y1="110" x2="380" y2="110" stroke="#f1f5f9" stroke-width="1"/>
+                        <line x1="40" y1="130" x2="380" y2="130" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                        <!-- Bars & values will be rendered dynamically in JavaScript -->
+                        <g id="wow-bars-group"></g>
+                    </svg>
+                    <!-- X-Axis Labels Container -->
+                    <div style="width:100%; display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-secondary); font-weight:700; padding:4px 15px 0 42px; pointer-events:none;" id="wow-x-axis">
+                        <span>W26</span>
+                        <span>W27</span>
+                        <span>W28</span>
+                        <span>W29</span>
+                        <span>W30</span>
+                        <span>W31</span>
+                        <span>W32</span>
+                    </div>
+                </div>
+
+                <!-- Insights panel -->
+                <div style="flex: 1.1; background:#f8fafc; border-left: 2px solid var(--border-color); padding: 10px; border-radius: var(--radius-sm); display:flex; flex-direction:column; justify-content:center; gap:8px;" id="wow-insights-container">
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 4: Beautiful Smooth Multi-Line Daily Timeline in July (No scaling text distortion) -->
+        <div class="chart-card col-span-12">
+            <div class="chart-header" style="flex-direction:column; align-items:flex-start; gap:12px; border-bottom:none; padding-bottom:0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                    <div class="chart-title"><i class="fa-solid fa-chart-line"></i> <span id="timeline-chart-title">Tiến Độ Onboarded Loa Theo Ngày Trong Tháng hiện tại</span></div>
+                    <div style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">Tổng số <b id="daily-total-active" style="color:var(--accent-cyan)">185</b> loa Onboarded T7</div>
+                </div>
+
+                <!-- Timeline Legend for 4 PIC lines -->
+                <div class="timeline-legend">
+                    <div class="timeline-legend-item" onclick="highlightTimelineLine('ALL')">
+                        <span class="timeline-legend-dot" style="background:var(--text-primary)"></span> Tất Cả
+                    </div>
+                    <div class="timeline-legend-item" onclick="highlightTimelineLine('Nguyễn Hữu Tuyến')">
+                        <span class="timeline-legend-dot" style="background:#0284c7"></span> Nguyễn Hữu Tuyến
+                    </div>
+                    <div class="timeline-legend-item" onclick="highlightTimelineLine('Võ Thanh Tú')">
+                        <span class="timeline-legend-dot" style="background:#059669"></span> Võ Thanh Tú
+                    </div>
+                    <div class="timeline-legend-item" onclick="highlightTimelineLine('Lê Quang Tấn Phát')">
+                        <span class="timeline-legend-dot" style="background:#d97706"></span> Lê Quang Tấn Phát
+                    </div>
+                    <div class="timeline-legend-item" onclick="highlightTimelineLine('Huỳnh Nguyên Bảo')">
+                        <span class="timeline-legend-dot" style="background:#8b5cf6"></span> Huỳnh Nguyên Bảo
+                    </div>
+                </div>
+            </div>
+
+            <!-- SVG Multi-Line Chart Container with Absolute Label overlays to prevent stretching distortion -->
+            <div id="multiline-chart-wrapper" style="width:100%; height:250px; position:relative; cursor:crosshair; margin-top:10px;">
+                
+                <!-- Floating Popup Tooltip -->
+                <div id="timeline-popup" class="timeline-popup-tooltip">
+                    <div class="popup-header" id="popup-date">📅 Ngày 01/07/2026</div>
+                    <div id="popup-content"></div>
+                </div>
+
+                <!-- HTML Y-Axis Labels (Absolutely positioned to prevent distortion) -->
+                <div class="timeline-y-label-unit">Số loa / ngày</div>
+                <div class="timeline-y-axis-labels">
+                    <span>6</span>
+                    <span>5</span>
+                    <span>4</span>
+                    <span>3</span>
+                    <span>2</span>
+                    <span>1</span>
+                    <span>0</span>
+                </div>
+
+                <!-- SVG Area (Contains only gridlines, paths, hover guides. Stroke sizes normalized with non-scaling-stroke) -->
+                <svg width="calc(100% - 60px)" height="170px" viewBox="0 0 1000 200" preserveAspectRatio="none" id="timeline-svg" style="position:absolute; left:50px; top:15px; overflow:visible;">
+                    <!-- Horizontal Grid lines corresponding to ticks 0 to 6 -->
+                    <line x1="0" y1="20" x2="1000" y2="20" stroke="#f1f5f9" stroke-width="1"/>
+                    <line x1="0" y1="50" x2="1000" y2="50" stroke="#f8fafc" stroke-width="1"/>
+                    <line x1="0" y1="80" x2="1000" y2="80" stroke="#f1f5f9" stroke-width="1"/>
+                    <line x1="0" y1="110" x2="1000" y2="110" stroke="#f8fafc" stroke-width="1"/>
+                    <line x1="0" y1="140" x2="1000" y2="140" stroke="#f1f5f9" stroke-width="1"/>
+                    <line x1="0" y1="170" x2="1000" y2="170" stroke="#f8fafc" stroke-width="1"/>
+                    
+                    <!-- Bottom X-axis baseline -->
+                    <line x1="0" y1="200" x2="1000" y2="200" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                    <!-- Vertical Hover Line guide -->
+                    <line id="hover-vguide" x1="-100" y1="0" x2="-100" y2="200" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="4 4" style="display:none;"/>
+
+                    <!-- SVG Trend Lines (Calculated with dynamic Bezier Curve function in JS) -->
+                    <g id="timeline-curves-group"></g>
+
+                    <!-- Dynamic Hover Nodes -->
+                    <circle id="hover-dot-1" r="5.5" fill="#0284c7" stroke="#ffffff" stroke-width="2" style="display:none;"/>
+                    <circle id="hover-dot-2" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="2" style="display:none;"/>
+                    <circle id="hover-dot-3" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="2" style="display:none;"/>
+                    <circle id="hover-dot-4" r="5.5" fill="#8b5cf6" stroke="#ffffff" stroke-width="2" style="display:none;"/>
+                </svg>
+
+                <!-- HTML X-Axis labels centered under coordinates -->
+                <div id="timeline-x-axis" style="position:absolute; left:50px; bottom:5px; width:calc(100% - 60px); display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); font-weight:700; pointer-events:none;">
+                    <span>01/07</span><span>05/07</span><span>10/07</span><span>15/07</span><span>20/07</span><span>25/07</span><span>31/07</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 5: Merchant Share by Category Chart (col-span-12) -->
+        <div class="chart-card col-span-12">
+            <div class="chart-header">
+                <div class="chart-title"><i class="fa-solid fa-store"></i> <span id="category-chart-title">Tỷ Lệ Merchant Theo Ngành Hàng (Category)</span></div>
+            </div>
+            <div style="padding: 10px 0;">
+                <div class="category-bars-grid" id="category-bars-container" style="display:flex; flex-direction:column; gap:12px;">
+                    <!-- Dynamically populated Category Bars in JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEADERBOARD SECTION (Pre-rendered Static HTML) -->
+    <div class="leaderboard-section">
+        <div class="chart-header">
+            <div class="chart-title"><i class="fa-solid fa-ranking-star"></i> Bảng Xếp Hạng Hiệu Suất Đội Ngũ Sales (4 Nhân Viên Top Đầu)</div>
+        </div>
+        <div class="sales-cards-grid" id="sales-leaderboard-container">
+            
+    <div class="sales-card top1" id="card-pic-Nguyễn-Hữu-Tuyến" data-pic="Nguyễn Hữu Tuyến" onclick="setPicFilter('Nguyễn Hữu Tuyến')">
+        <div class="sales-card-header">
+            <div class="avatar-box">
+                N
+                <span class="rank-tag">1</span>
+            </div>
+            <div class="sales-info">
+                <span class="sales-name">Nguyễn Hữu Tuyến</span>
+                <span class="sales-role">Sales Representative</span>
+            </div>
+            <div>
+                <div class="stat-num" id="card-total-Nguyễn-Hữu-Tuyến">63</div>
+                <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; text-align:right; font-weight:600;">Loa Bàn Giao</div>
+            </div>
+        </div>
+
+        <div class="sales-metrics-grid">
+            <div>
+                <div class="metric-item-val" id="card-july-Nguyễn-Hữu-Tuyến" style="color:var(--accent-emerald);">52</div>
+                <div class="metric-item-lbl" id="card-lbl-active-Nguyễn-Hữu-Tuyến">Onboarded T7</div>
+            </div>
+            <div>
+                <div class="metric-item-val" id="card-free-Nguyễn-Hữu-Tuyến" style="color:var(--accent-blue);">62</div>
+                <div class="metric-item-lbl">Gói Tặng</div>
+            </div>
+            <div>
+                <div class="metric-item-val" id="card-outright-Nguyễn-Hữu-Tuyến" style="color:var(--accent-amber);">1</div>
+                <div class="metric-item-lbl">Bán Đứt</div>
+            </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary); font-weight:600;">
+                <span id="card-ratio-lbl-Nguyễn-Hữu-Tuyến">Tỷ lệ Onboarded Tháng 7</span>
+                <span style="font-weight:700; color:var(--accent-blue);" id="card-pct-Nguyễn-Hữu-Tuyến">83%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="card-fill-Nguyễn-Hữu-Tuyến" style="width: 83%;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="sales-card " id="card-pic-Lê-Quang-Tấn-Phát" data-pic="Lê Quang Tấn Phát" onclick="setPicFilter('Lê Quang Tấn Phát')">
+        <div class="sales-card-header">
+            <div class="avatar-box">
+                L
+                <span class="rank-tag">2</span>
+            </div>
+            <div class="sales-info">
+                <span class="sales-name">Lê Quang Tấn Phát</span>
+                <span class="sales-role">Sales Representative</span>
+            </div>
+            <div>
+                <div class="stat-num" id="card-total-Lê-Quang-Tấn-Phát">58</div>
+                <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; text-align:right; font-weight:600;">Loa Bàn Giao</div>
+            </div>
+        </div>
+
+        <div class="sales-metrics-grid">
+            <div>
+                <div class="metric-item-val" id="card-july-Lê-Quang-Tấn-Phát" style="color:var(--accent-emerald);">42</div>
+                <div class="metric-item-lbl" id="card-lbl-active-Lê-Quang-Tấn-Phát">Onboarded T7</div>
+            </div>
+            <div>
+                <div class="metric-item-val" id="card-free-Lê-Quang-Tấn-Phát" style="color:var(--accent-blue);">58</div>
+                <div class="metric-item-lbl">Gói Tặng</div>
+            </div>
+            <div>
+                <div class="metric-item-val" id="card-outright-Lê-Quang-Tấn-Phát" style="color:var(--accent-amber);">0</div>
+                <div class="metric-item-lbl">Bán Đứt</div>
+            </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary); font-weight:600;">
+                <span id="card-ratio-lbl-Lê-Quang-Tấn-Phát">Tỷ lệ Onboarded Tháng 7</span>
+                <span style="font-weight:700; color:var(--accent-blue);" id="card-pct-Lê-Quang-Tấn-Phát">72%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="card-fill-Lê-Quang-Tấn-Phát" style="width: 72%;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="sales-card " id="card-pic-Võ-Thanh-Tú" data-pic="Võ Thanh Tú" onclick="setPicFilter('Võ Thanh Tú')">
+        <div class="sales-card-header">
+            <div class="avatar-box">
+                V
+                <span class="rank-tag">3</span>
+            </div>
+            <div class="sales-info">
+                <span class="sales-name">Võ Thanh Tú</span>
+                <span class="sales-role">Sales Representative</span>
+            </div>
+            <div>
+                <div class="stat-num" id="card-total-Võ-Thanh-Tú">52</div>
+                <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; text-align:right; font-weight:600;">Loa Bàn Giao</div>
+            </div>
+        </div>
+
+        <div class="sales-metrics-grid">
+            <div>
+                <div class="metric-item-val" id="card-july-Võ-Thanh-Tú" style="color:var(--accent-emerald);">45</div>
+                <div class="metric-item-lbl" id="card-lbl-active-Võ-Thanh-Tú">Onboarded T7</div>
+            </div>
+            <div>
+                <div class="metric-item-val" id="card-free-Võ-Thanh-Tú" style="color:var(--accent-blue);">52</div>
+                <div class="metric-item-lbl">Gói Tặng</div>
+            </div>
+            <div>
+                <div class="metric-item-val" id="card-outright-Võ-Thanh-Tú" style="color:var(--accent-amber);">0</div>
+                <div class="metric-item-lbl">Bán Đứt</div>
+            </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary); font-weight:600;">
+                <span id="card-ratio-lbl-Võ-Thanh-Tú">Tỷ lệ Onboarded Tháng 7</span>
+                <span style="font-weight:700; color:var(--accent-blue);" id="card-pct-Võ-Thanh-Tú">87%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="card-fill-Võ-Thanh-Tú" style="width: 87%;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="sales-card " id="card-pic-Huỳnh-Nguyên-Bảo" data-pic="Huỳnh Nguyên Bảo" onclick="setPicFilter('Huỳnh Nguyên Bảo')">
+        <div class="sales-card-header">
+            <div class="avatar-box">
+                H
+                <span class="rank-tag">4</span>
+            </div>
+            <div class="sales-info">
+                <span class="sales-name">Huỳnh Nguyên Bảo</span>
+                <span class="sales-role">Sales Representative</span>
+            </div>
+            <div>
+                <div class="stat-num" id="card-total-Huỳnh-Nguyên-Bảo">42</div>
+                <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; text-align:right; font-weight:600;">Loa Bàn Giao</div>
+            </div>
+        </div>
+
+        <div class="sales-metrics-grid">
+            <div>
+                <div class="metric-item-val" id="card-july-Huỳnh-Nguyên-Bảo" style="color:var(--accent-emerald);">33</div>
+                <div class="metric-item-lbl" id="card-lbl-active-Huỳnh-Nguyên-Bảo">Onboarded T7</div>
+            </div>
+            <div>
+                <div class="metric-item-val" id="card-free-Huỳnh-Nguyên-Bảo" style="color:var(--accent-blue);">42</div>
+                <div class="metric-item-lbl">Gói Tặng</div>
+            </div>
+            <div>
+                <div class="metric-item-val" id="card-outright-Huỳnh-Nguyên-Bảo" style="color:var(--accent-amber);">0</div>
+                <div class="metric-item-lbl">Bán Đứt</div>
+            </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary); font-weight:600;">
+                <span id="card-ratio-lbl-Huỳnh-Nguyên-Bảo">Tỷ lệ Onboarded Tháng 7</span>
+                <span style="font-weight:700; color:var(--accent-blue);" id="card-pct-Huỳnh-Nguyên-Bảo">79%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="card-fill-Huỳnh-Nguyên-Bảo" style="width: 79%;"></div>
+            </div>
+        </div>
+    </div>
+    
+        </div>
+    </div>
+
+    <footer>
+        <p>Báo cáo Doanh số Bán Loa Soundbox MD711 - Light Tech-Blue Dashboard</p>
+    </footer>
+
+</div>
+
+<script>
+    const DATA = {"records": [{"id": 1, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "6/26/2026", "soundbox_model": "MD711", "week": "26", "category": "Quán nước"}, {"id": 2, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "6/26/2026", "soundbox_model": "MD711", "week": "26", "category": "Quán ăn"}, {"id": 3, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "6/29/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán cafe"}, {"id": 4, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/28/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 5, "pic": "Phạm Văn Tư", "sale_package": "Bán đứt", "active_date": "7/1/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán ăn"}, {"id": 6, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/28/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán nước"}, {"id": 7, "pic": "Dương Thị Thảo", "sale_package": "Tặng miễn phí", "active_date": "8/3/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán nước"}, {"id": 8, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "6/25/2026", "soundbox_model": "MD711", "week": "26", "category": "Quán ăn"}, {"id": 9, "pic": "Dương Thị Thảo", "sale_package": "Tặng miễn phí", "active_date": "7/4/2026", "soundbox_model": "MD711", "week": "27", "category": "Tạp hoá"}, {"id": 10, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/7/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán ăn"}, {"id": 11, "pic": "Phạm Văn Tư", "sale_package": "Tặng miễn phí", "active_date": "7/24/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 12, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "6/25/2026", "soundbox_model": "MD711", "week": "26", "category": "Quán ăn"}, {"id": 13, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/13/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 14, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/13/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 15, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/9/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán ăn"}, {"id": 16, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/9/2026", "soundbox_model": "MD711", "week": "28", "category": "Tạp Hoá"}, {"id": 17, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/15/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 18, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/10/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán ăn"}, {"id": 19, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/13/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 20, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/13/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán nước"}, {"id": 21, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/11/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán ăn"}, {"id": 22, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/21/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán nước"}, {"id": 23, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/20/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 24, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/23/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 25, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/6/2026", "soundbox_model": "MD711", "week": "28", "category": "Thời trang"}, {"id": 26, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/29/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 27, "pic": "Dương Thị Thảo", "sale_package": "Tặng miễn phí", "active_date": "7/31/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán cafe"}, {"id": 28, "pic": "Võ Quốc Toàn", "sale_package": "Tặng miễn phí", "active_date": "7/30/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 29, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/16/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán cafe"}, {"id": 30, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Bán đứt", "active_date": "8/1/2026", "soundbox_model": "MD711", "week": "31", "category": "Tiệm Thuốc"}, {"id": 31, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/29/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán nước"}, {"id": 32, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/22/2026", "soundbox_model": "MD711", "week": "30", "category": "Gara"}, {"id": 33, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/1/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán nước"}, {"id": 34, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/23/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 35, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/22/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 36, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/23/2026", "soundbox_model": "MD711", "week": "30", "category": "Giặt sấy"}, {"id": 37, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/22/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán nước"}, {"id": 38, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/20/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 39, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/31/2026", "soundbox_model": "MD711", "week": "31", "category": "Tạp hóa"}, {"id": 40, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/22/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 41, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/30/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 42, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "8/4/2026", "soundbox_model": "MD711", "week": "32", "category": "Tạp hoá"}, {"id": 43, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/23/2026", "soundbox_model": "MD711", "week": "30", "category": "Kinh Doanh điện thoại"}, {"id": 44, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/16/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 45, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/13/2026", "soundbox_model": "MD711", "week": "29", "category": "Tạp hoá"}, {"id": 46, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/29/2026", "soundbox_model": "MD711", "week": "31", "category": "Tạp hoá"}, {"id": 47, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "8/3/2026", "soundbox_model": "MD711", "week": "32", "category": "Tiệm Thuốc"}, {"id": 48, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/29/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 49, "pic": "Dương Thị Thảo", "sale_package": "Tặng miễn phí", "active_date": "7/30/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 50, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/23/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán nước"}, {"id": 51, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/23/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 52, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/24/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán nước"}, {"id": 53, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/17/2026", "soundbox_model": "MD711", "week": "29", "category": "Thời trang"}, {"id": 54, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/9/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán nước"}, {"id": 55, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/24/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán nước"}, {"id": 56, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/14/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 57, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/13/2026", "soundbox_model": "MD711", "week": "29", "category": "Tạp hoá"}, {"id": 58, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/29/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán nước"}, {"id": 59, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/31/2026", "soundbox_model": "MD711", "week": "31", "category": "Kinh doanh bao bì nylon"}, {"id": 60, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/30/2026", "soundbox_model": "MD711", "week": "31", "category": "Spa"}, {"id": 61, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "8/3/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán nước"}, {"id": 62, "pic": "Dương Thị Thảo", "sale_package": "Tặng miễn phí", "active_date": "7/30/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 63, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "8/1/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 64, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "8/1/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 65, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "8/5/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán ăn"}, {"id": 66, "pic": "Dương Thị Thảo", "sale_package": "Tặng miễn phí", "active_date": "7/31/2026", "soundbox_model": "MD711", "week": "31", "category": "Tạp hoá"}, {"id": 67, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "8/5/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán nước"}, {"id": 68, "pic": "Dương Thị Thảo", "sale_package": "Tặng miễn phí", "active_date": "8/3/2026", "soundbox_model": "MD711", "week": "32", "category": "Thể Thao"}, {"id": 69, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "8/4/2026", "soundbox_model": "MD711", "week": "32", "category": "Tạp hoá"}, {"id": 70, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "8/4/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán nhậu"}, {"id": 71, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "8/1/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán cafe"}, {"id": 72, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "8/3/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán cafe"}, {"id": 73, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "8/4/2026", "soundbox_model": "MD711", "week": "32", "category": "Tạp hoá"}, {"id": 74, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "8/1/2026", "soundbox_model": "MD711", "week": "31", "category": "Thể Thao"}, {"id": 75, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "8/4/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán ăn"}, {"id": 76, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "6/29/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán ăn"}, {"id": 77, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "6/26/2026", "soundbox_model": "MD711", "week": "26", "category": "Quán ăn"}, {"id": 78, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "8/3/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán cafe"}, {"id": 79, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "6/26/2026", "soundbox_model": "MD711", "week": "26", "category": "homestays"}, {"id": 80, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "6/26/2026", "soundbox_model": "MD711", "week": "26", "category": "Quán ăn"}, {"id": 81, "pic": "Dương Thị Thảo", "sale_package": "Tặng miễn phí", "active_date": "6/25/2026", "soundbox_model": "MD711", "week": "26", "category": "Tiệm Bánh Mì"}, {"id": 82, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "6/30/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán ăn"}, {"id": 83, "pic": "Dương Thị Thảo", "sale_package": "Tặng miễn phí", "active_date": "6/25/2026", "soundbox_model": "MD711", "week": "26", "category": "Tạp hoá"}, {"id": 84, "pic": "Dương Thị Thảo", "sale_package": "Tặng miễn phí", "active_date": "7/31/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán cafe"}, {"id": 85, "pic": "Phạm Văn Tư", "sale_package": "Bán đứt", "active_date": "6/30/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán ăn"}, {"id": 86, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "8/5/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán nước"}, {"id": 87, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/14/2026", "soundbox_model": "MD711", "week": "29", "category": "Thời trang"}, {"id": 88, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/15/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán nước"}, {"id": 89, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/14/2026", "soundbox_model": "MD711", "week": "29", "category": "Thời trang"}, {"id": 90, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "8/3/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán ăn"}, {"id": 91, "pic": "Dương Thị Thảo", "sale_package": "Tặng miễn phí", "active_date": "7/31/2026", "soundbox_model": "MD711", "week": "31", "category": "Tiệm Bánh Mì"}, {"id": 92, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "8/4/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán cafe"}, {"id": 93, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/29/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán nước"}, {"id": 94, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/6/2026", "soundbox_model": "MD711", "week": "28", "category": "Tạp Hoá"}, {"id": 95, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/8/2026", "soundbox_model": "MD711", "week": "28", "category": "Tạp hoá"}, {"id": 96, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/21/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 97, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/2/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán ăn"}, {"id": 98, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/22/2026", "soundbox_model": "MD711", "week": "30", "category": "Giặt sấy"}, {"id": 99, "pic": "Dương Thị Thảo", "sale_package": "Tặng miễn phí", "active_date": "7/5/2026", "soundbox_model": "MD711", "week": "28", "category": "Giặt sấy"}, {"id": 100, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/7/2026", "soundbox_model": "MD711", "week": "28", "category": "Tạp hoá"}, {"id": 101, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/3/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán ăn"}, {"id": 102, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/2/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán ăn"}, {"id": 103, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/23/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 104, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/3/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán ăn"}, {"id": 105, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/4/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán ăn"}, {"id": 106, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/10/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán ăn"}, {"id": 107, "pic": "Phạm Văn Tư", "sale_package": "Tặng miễn phí", "active_date": "7/28/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 108, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/10/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán ăn"}, {"id": 109, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/21/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán cafe"}, {"id": 110, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/22/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán cafe"}, {"id": 111, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/15/2026", "soundbox_model": "MD711", "week": "29", "category": "Giặt sấy"}, {"id": 112, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/2/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán Trà Sữa"}, {"id": 113, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/22/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 114, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "8/3/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán ăn"}, {"id": 115, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "6/30/2026", "soundbox_model": "MD711", "week": "27", "category": "Tiệm Thuốc"}, {"id": 116, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/10/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán ăn"}, {"id": 117, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/7/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán ăn"}, {"id": 118, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/24/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán nước"}, {"id": 119, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/28/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 120, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/3/2026", "soundbox_model": "MD711", "week": "27", "category": "Tiệm bánh"}, {"id": 121, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "8/3/2026", "soundbox_model": "MD711", "week": "32", "category": "Tiệm nail"}, {"id": 122, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/27/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 123, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/22/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán nước"}, {"id": 124, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/4/2026", "soundbox_model": "MD711", "week": "27", "category": "Kinh Doanh điện thoại"}, {"id": 125, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/5/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán nước"}, {"id": 126, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/4/2026", "soundbox_model": "MD711", "week": "27", "category": "Kinh Doanh điện thoại"}, {"id": 127, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/23/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 128, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/2/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán ăn"}, {"id": 129, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/10/2026", "soundbox_model": "MD711", "week": "28", "category": "quán trà sữa"}, {"id": 130, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/1/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán ăn"}, {"id": 131, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/14/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán nước"}, {"id": 132, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/16/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 133, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/7/2026", "soundbox_model": "MD711", "week": "28", "category": "Tạp hoá"}, {"id": 134, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/16/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 135, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/7/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán ăn"}, {"id": 136, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/17/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán cafe"}, {"id": 137, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/8/2026", "soundbox_model": "MD711", "week": "28", "category": "Tiệm thuốc"}, {"id": 138, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/9/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán ăn"}, {"id": 139, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/13/2026", "soundbox_model": "MD711", "week": "29", "category": "Thời trang"}, {"id": 140, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/14/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán nước"}, {"id": 141, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/8/2026", "soundbox_model": "MD711", "week": "28", "category": "Điện nước"}, {"id": 142, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/18/2026", "soundbox_model": "MD711", "week": "29", "category": "Kinh Doanh điện thoại"}, {"id": 143, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/15/2026", "soundbox_model": "MD711", "week": "29", "category": "Tiệm thuốc"}, {"id": 144, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/16/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 145, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/17/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán nước"}, {"id": 146, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/9/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán thịt"}, {"id": 147, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/14/2026", "soundbox_model": "MD711", "week": "29", "category": "Thời trang"}, {"id": 148, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/8/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán cafe"}, {"id": 149, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "6/29/2026", "soundbox_model": "MD711", "week": "27", "category": "Quán ăn"}, {"id": 150, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/27/2026", "soundbox_model": "MD711", "week": "31", "category": "Khác"}, {"id": 151, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/27/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán nước"}, {"id": 152, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/8/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán cafe"}, {"id": 153, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/16/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 154, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/22/2026", "soundbox_model": "MD711", "week": "30", "category": "Thời trang"}, {"id": 155, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/10/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán ăn"}, {"id": 156, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/21/2026", "soundbox_model": "MD711", "week": "30", "category": "Kinh Doanh điện thoại"}, {"id": 157, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/27/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán nước"}, {"id": 158, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/21/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 159, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/15/2026", "soundbox_model": "MD711", "week": "29", "category": "Giặt sấy"}, {"id": 160, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/7/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán nước"}, {"id": 161, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/8/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán ăn"}, {"id": 162, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/8/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán ăn"}, {"id": 163, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/15/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán nước"}, {"id": 164, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/16/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 165, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "8/6/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán ăn"}, {"id": 166, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/14/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 167, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "8/5/2026", "soundbox_model": "MD711", "week": "32", "category": "Giặt sấy"}, {"id": 168, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/14/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 169, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "8/7/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán ăn"}, {"id": 170, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "8/5/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán nước"}, {"id": 171, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/15/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 172, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "8/5/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán ăn"}, {"id": 173, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/18/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 174, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/15/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 175, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/17/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 176, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/6/2026", "soundbox_model": "MD711", "week": "28", "category": "Quán nước"}, {"id": 177, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/15/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 178, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "8/6/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán nước"}, {"id": 179, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "8/5/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán ăn"}, {"id": 180, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "8/5/2026", "soundbox_model": "MD711", "week": "32", "category": "Tạp hoá"}, {"id": 181, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/14/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 182, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/30/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán nước"}, {"id": 183, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/27/2026", "soundbox_model": "MD711", "week": "31", "category": "Tiệm nail"}, {"id": 184, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/24/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 185, "pic": "Phạm Văn Tư", "sale_package": "Tặng miễn phí", "active_date": "7/25/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 186, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "8/1/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán nước"}, {"id": 187, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/29/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 188, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/21/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 189, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/27/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán nước"}, {"id": 190, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/27/2026", "soundbox_model": "MD711", "week": "31", "category": "Cắt tóc"}, {"id": 191, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/27/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán cafe"}, {"id": 192, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/28/2026", "soundbox_model": "MD711", "week": "31", "category": "Cắt tóc"}, {"id": 193, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/27/2026", "soundbox_model": "MD711", "week": "31", "category": "Cắt tóc"}, {"id": 194, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/27/2026", "soundbox_model": "MD711", "week": "31", "category": "Cắt tóc"}, {"id": 195, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/27/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 196, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/18/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán nước"}, {"id": 197, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/22/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 198, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/18/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán nước"}, {"id": 199, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/20/2026", "soundbox_model": "MD711", "week": "30", "category": "Khác"}, {"id": 200, "pic": "Phạm Văn Tư", "sale_package": "Tặng miễn phí", "active_date": "8/4/2026", "soundbox_model": "MD711", "week": "32", "category": "Quán ăn"}, {"id": 201, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/18/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 202, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/18/2026", "soundbox_model": "MD711", "week": "29", "category": "Khác"}, {"id": 203, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/20/2026", "soundbox_model": "MD711", "week": "30", "category": "Giặt sấy"}, {"id": 204, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/17/2026", "soundbox_model": "MD711", "week": "29", "category": "Tiệm Bánh Mì"}, {"id": 205, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/29/2026", "soundbox_model": "MD711", "week": "31", "category": "Trái cây"}, {"id": 206, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/17/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán ăn"}, {"id": 207, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/17/2026", "soundbox_model": "MD711", "week": "29", "category": "Khác"}, {"id": 208, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/18/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán nước"}, {"id": 209, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/29/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 210, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/24/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 211, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/20/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 212, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/18/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán nước"}, {"id": 213, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/21/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán nước"}, {"id": 214, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/18/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán nước"}, {"id": 215, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/22/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 216, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/20/2026", "soundbox_model": "MD711", "week": "30", "category": "Quần áo"}, {"id": 217, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/29/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán nước"}, {"id": 218, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "8/1/2026", "soundbox_model": "MD711", "week": "31", "category": "Bánh tráng sỉ lẻ"}, {"id": 219, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/29/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 220, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/22/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 221, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/24/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán nước"}, {"id": 222, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/28/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 223, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/24/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán nước"}, {"id": 224, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/18/2026", "soundbox_model": "MD711", "week": "29", "category": "Quán Trà Sữa"}, {"id": 225, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/27/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán nước"}, {"id": 226, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/27/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 227, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/28/2026", "soundbox_model": "MD711", "week": "31", "category": "Kinh Doanh điện thoại"}, {"id": 228, "pic": "Nguyễn Hữu Tuyến", "sale_package": "Tặng miễn phí", "active_date": "7/27/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán cafe"}, {"id": 229, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/24/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 230, "pic": "Võ Thanh Tú", "sale_package": "Tặng miễn phí", "active_date": "7/28/2026", "soundbox_model": "MD711", "week": "31", "category": "Quán ăn"}, {"id": 231, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/31/2026", "soundbox_model": "MD711", "week": "31", "category": "Giày dép"}, {"id": 232, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/20/2026", "soundbox_model": "MD711", "week": "30", "category": "Tạp hoá"}, {"id": 233, "pic": "Huỳnh Nguyên Bảo", "sale_package": "Tặng miễn phí", "active_date": "7/24/2026", "soundbox_model": "MD711", "week": "30", "category": "Quán ăn"}, {"id": 234, "pic": "Lê Quang Tấn Phát", "sale_package": "Tặng miễn phí", "active_date": "7/28/2026", "soundbox_model": "MD711", "week": "31", "category": "Kinh Doanh điện thoại"}], "summary": [{"pic": "Nguyễn Hữu Tuyến", "total": 63, "free": 62, "outright": 1, "active_july": 52}, {"pic": "Lê Quang Tấn Phát", "total": 58, "free": 58, "outright": 0, "active_july": 42}, {"pic": "Võ Thanh Tú", "total": 52, "free": 52, "outright": 0, "active_july": 45}, {"pic": "Huỳnh Nguyên Bảo", "total": 42, "free": 42, "outright": 0, "active_july": 33}], "pics_list": ["Nguyễn Hữu Tuyến", "Lê Quang Tấn Phát", "Võ Thanh Tú", "Huỳnh Nguyên Bảo"]};
+    const TIMELINE_DATA = [{"day": 1, "date_str": "01/07", "daily_total": 3, "cum_total": 3, "pics": {"Nguyễn Hữu Tuyến": {"daily": 2, "cum": 2}, "Lê Quang Tấn Phát": {"daily": 0, "cum": 0}, "Võ Thanh Tú": {"daily": 0, "cum": 0}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 0}}}, {"day": 2, "date_str": "02/07", "daily_total": 4, "cum_total": 7, "pics": {"Nguyễn Hữu Tuyến": {"daily": 1, "cum": 3}, "Lê Quang Tấn Phát": {"daily": 1, "cum": 1}, "Võ Thanh Tú": {"daily": 2, "cum": 2}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 0}}}, {"day": 3, "date_str": "03/07", "daily_total": 3, "cum_total": 10, "pics": {"Nguyễn Hữu Tuyến": {"daily": 1, "cum": 4}, "Lê Quang Tấn Phát": {"daily": 0, "cum": 1}, "Võ Thanh Tú": {"daily": 2, "cum": 4}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 0}}}, {"day": 4, "date_str": "04/07", "daily_total": 4, "cum_total": 14, "pics": {"Nguyễn Hữu Tuyến": {"daily": 0, "cum": 4}, "Lê Quang Tấn Phát": {"daily": 1, "cum": 2}, "Võ Thanh Tú": {"daily": 2, "cum": 6}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 0}}}, {"day": 5, "date_str": "05/07", "daily_total": 2, "cum_total": 16, "pics": {"Nguyễn Hữu Tuyến": {"daily": 1, "cum": 5}, "Lê Quang Tấn Phát": {"daily": 0, "cum": 2}, "Võ Thanh Tú": {"daily": 0, "cum": 6}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 0}}}, {"day": 6, "date_str": "06/07", "daily_total": 3, "cum_total": 19, "pics": {"Nguyễn Hữu Tuyến": {"daily": 2, "cum": 7}, "Lê Quang Tấn Phát": {"daily": 1, "cum": 3}, "Võ Thanh Tú": {"daily": 0, "cum": 6}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 0}}}, {"day": 7, "date_str": "07/07", "daily_total": 6, "cum_total": 25, "pics": {"Nguyễn Hữu Tuyến": {"daily": 2, "cum": 9}, "Lê Quang Tấn Phát": {"daily": 1, "cum": 4}, "Võ Thanh Tú": {"daily": 3, "cum": 9}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 0}}}, {"day": 8, "date_str": "08/07", "daily_total": 7, "cum_total": 32, "pics": {"Nguyễn Hữu Tuyến": {"daily": 3, "cum": 12}, "Lê Quang Tấn Phát": {"daily": 4, "cum": 8}, "Võ Thanh Tú": {"daily": 0, "cum": 9}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 0}}}, {"day": 9, "date_str": "09/07", "daily_total": 5, "cum_total": 37, "pics": {"Nguyễn Hữu Tuyến": {"daily": 2, "cum": 14}, "Lê Quang Tấn Phát": {"daily": 2, "cum": 10}, "Võ Thanh Tú": {"daily": 1, "cum": 10}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 0}}}, {"day": 10, "date_str": "10/07", "daily_total": 6, "cum_total": 43, "pics": {"Nguyễn Hữu Tuyến": {"daily": 2, "cum": 16}, "Lê Quang Tấn Phát": {"daily": 1, "cum": 11}, "Võ Thanh Tú": {"daily": 3, "cum": 13}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 0}}}, {"day": 11, "date_str": "11/07", "daily_total": 1, "cum_total": 44, "pics": {"Nguyễn Hữu Tuyến": {"daily": 1, "cum": 17}, "Lê Quang Tấn Phát": {"daily": 0, "cum": 11}, "Võ Thanh Tú": {"daily": 0, "cum": 13}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 0}}}, {"day": 12, "date_str": "12/07", "daily_total": 0, "cum_total": 44, "pics": {"Nguyễn Hữu Tuyến": {"daily": 0, "cum": 17}, "Lê Quang Tấn Phát": {"daily": 0, "cum": 11}, "Võ Thanh Tú": {"daily": 0, "cum": 13}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 0}}}, {"day": 13, "date_str": "13/07", "daily_total": 7, "cum_total": 51, "pics": {"Nguyễn Hữu Tuyến": {"daily": 3, "cum": 20}, "Lê Quang Tấn Phát": {"daily": 2, "cum": 13}, "Võ Thanh Tú": {"daily": 1, "cum": 14}, "Huỳnh Nguyên Bảo": {"daily": 1, "cum": 1}}}, {"day": 14, "date_str": "14/07", "daily_total": 9, "cum_total": 60, "pics": {"Nguyễn Hữu Tuyến": {"daily": 2, "cum": 22}, "Lê Quang Tấn Phát": {"daily": 2, "cum": 15}, "Võ Thanh Tú": {"daily": 3, "cum": 17}, "Huỳnh Nguyên Bảo": {"daily": 2, "cum": 3}}}, {"day": 15, "date_str": "15/07", "daily_total": 9, "cum_total": 69, "pics": {"Nguyễn Hữu Tuyến": {"daily": 2, "cum": 24}, "Lê Quang Tấn Phát": {"daily": 2, "cum": 17}, "Võ Thanh Tú": {"daily": 2, "cum": 19}, "Huỳnh Nguyên Bảo": {"daily": 3, "cum": 6}}}, {"day": 16, "date_str": "16/07", "daily_total": 7, "cum_total": 76, "pics": {"Nguyễn Hữu Tuyến": {"daily": 2, "cum": 26}, "Lê Quang Tấn Phát": {"daily": 2, "cum": 19}, "Võ Thanh Tú": {"daily": 2, "cum": 21}, "Huỳnh Nguyên Bảo": {"daily": 1, "cum": 7}}}, {"day": 17, "date_str": "17/07", "daily_total": 7, "cum_total": 83, "pics": {"Nguyễn Hữu Tuyến": {"daily": 3, "cum": 29}, "Lê Quang Tấn Phát": {"daily": 2, "cum": 21}, "Võ Thanh Tú": {"daily": 1, "cum": 22}, "Huỳnh Nguyên Bảo": {"daily": 1, "cum": 8}}}, {"day": 18, "date_str": "18/07", "daily_total": 10, "cum_total": 93, "pics": {"Nguyễn Hữu Tuyến": {"daily": 3, "cum": 32}, "Lê Quang Tấn Phát": {"daily": 3, "cum": 24}, "Võ Thanh Tú": {"daily": 2, "cum": 24}, "Huỳnh Nguyên Bảo": {"daily": 2, "cum": 10}}}, {"day": 19, "date_str": "19/07", "daily_total": 0, "cum_total": 93, "pics": {"Nguyễn Hữu Tuyến": {"daily": 0, "cum": 32}, "Lê Quang Tấn Phát": {"daily": 0, "cum": 24}, "Võ Thanh Tú": {"daily": 0, "cum": 24}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 10}}}, {"day": 20, "date_str": "20/07", "daily_total": 7, "cum_total": 100, "pics": {"Nguyễn Hữu Tuyến": {"daily": 2, "cum": 34}, "Lê Quang Tấn Phát": {"daily": 2, "cum": 26}, "Võ Thanh Tú": {"daily": 1, "cum": 25}, "Huỳnh Nguyên Bảo": {"daily": 2, "cum": 12}}}, {"day": 21, "date_str": "21/07", "daily_total": 7, "cum_total": 107, "pics": {"Nguyễn Hữu Tuyến": {"daily": 2, "cum": 36}, "Lê Quang Tấn Phát": {"daily": 1, "cum": 27}, "Võ Thanh Tú": {"daily": 2, "cum": 27}, "Huỳnh Nguyên Bảo": {"daily": 2, "cum": 14}}}, {"day": 22, "date_str": "22/07", "daily_total": 12, "cum_total": 119, "pics": {"Nguyễn Hữu Tuyến": {"daily": 3, "cum": 39}, "Lê Quang Tấn Phát": {"daily": 3, "cum": 30}, "Võ Thanh Tú": {"daily": 2, "cum": 29}, "Huỳnh Nguyên Bảo": {"daily": 4, "cum": 18}}}, {"day": 23, "date_str": "23/07", "daily_total": 8, "cum_total": 127, "pics": {"Nguyễn Hữu Tuyến": {"daily": 2, "cum": 41}, "Lê Quang Tấn Phát": {"daily": 2, "cum": 32}, "Võ Thanh Tú": {"daily": 3, "cum": 32}, "Huỳnh Nguyên Bảo": {"daily": 1, "cum": 19}}}, {"day": 24, "date_str": "24/07", "daily_total": 10, "cum_total": 137, "pics": {"Nguyễn Hữu Tuyến": {"daily": 2, "cum": 43}, "Lê Quang Tấn Phát": {"daily": 1, "cum": 33}, "Võ Thanh Tú": {"daily": 3, "cum": 35}, "Huỳnh Nguyên Bảo": {"daily": 3, "cum": 22}}}, {"day": 25, "date_str": "25/07", "daily_total": 1, "cum_total": 138, "pics": {"Nguyễn Hữu Tuyến": {"daily": 0, "cum": 43}, "Lê Quang Tấn Phát": {"daily": 0, "cum": 33}, "Võ Thanh Tú": {"daily": 0, "cum": 35}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 22}}}, {"day": 26, "date_str": "26/07", "daily_total": 0, "cum_total": 138, "pics": {"Nguyễn Hữu Tuyến": {"daily": 0, "cum": 43}, "Lê Quang Tấn Phát": {"daily": 0, "cum": 33}, "Võ Thanh Tú": {"daily": 0, "cum": 35}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 22}}}, {"day": 27, "date_str": "27/07", "daily_total": 14, "cum_total": 152, "pics": {"Nguyễn Hữu Tuyến": {"daily": 4, "cum": 47}, "Lê Quang Tấn Phát": {"daily": 3, "cum": 36}, "Võ Thanh Tú": {"daily": 3, "cum": 38}, "Huỳnh Nguyên Bảo": {"daily": 4, "cum": 26}}}, {"day": 28, "date_str": "28/07", "daily_total": 9, "cum_total": 161, "pics": {"Nguyễn Hữu Tuyến": {"daily": 2, "cum": 49}, "Lê Quang Tấn Phát": {"daily": 1, "cum": 37}, "Võ Thanh Tú": {"daily": 3, "cum": 41}, "Huỳnh Nguyên Bảo": {"daily": 2, "cum": 28}}}, {"day": 29, "date_str": "29/07", "daily_total": 11, "cum_total": 172, "pics": {"Nguyễn Hữu Tuyến": {"daily": 3, "cum": 52}, "Lê Quang Tấn Phát": {"daily": 2, "cum": 39}, "Võ Thanh Tú": {"daily": 2, "cum": 43}, "Huỳnh Nguyên Bảo": {"daily": 4, "cum": 32}}}, {"day": 30, "date_str": "30/07", "daily_total": 6, "cum_total": 178, "pics": {"Nguyễn Hữu Tuyến": {"daily": 0, "cum": 52}, "Lê Quang Tấn Phát": {"daily": 0, "cum": 39}, "Võ Thanh Tú": {"daily": 2, "cum": 45}, "Huỳnh Nguyên Bảo": {"daily": 1, "cum": 33}}}, {"day": 31, "date_str": "31/07", "daily_total": 7, "cum_total": 185, "pics": {"Nguyễn Hữu Tuyến": {"daily": 0, "cum": 52}, "Lê Quang Tấn Phát": {"daily": 3, "cum": 42}, "Võ Thanh Tú": {"daily": 0, "cum": 45}, "Huỳnh Nguyên Bảo": {"daily": 0, "cum": 33}}}];
+    const PIC_COLORS = {"Nguyễn Hữu Tuyến": "#0284c7", "Võ Thanh Tú": "#059669", "Lê Quang Tấn Phát": "#d97706", "Huỳnh Nguyên Bảo": "#8b5cf6"};
+
+    let currentPic = 'ALL';
+    let currentPkg = 'ALL';
+    let currentMonth = '8';
+
+    // Generates smooth Bezier curves (horizontal tangent spline) for premium presentation
+    function generateSmoothPath(points) {
+        if (points.length === 0) return "";
+        let d = `M ${points[0].x} ${points[0].y}`;
+        for (let i = 0; i < points.length - 1; i++) {
+            const p0 = points[i];
+            const p1 = points[i + 1];
+            const cpX1 = p0.x + (p1.x - p0.x) / 2.5;
+            const cpY1 = p0.y;
+            const cpX2 = p0.x + (p1.x - p0.x) * 1.5 / 2.5;
+            const cpY2 = p1.y;
+            d += ` C ${cpX1} ${cpY1}, ${cpX2} ${cpY2}, ${p1.x} ${p1.y}`;
+        }
+        return d;
+    }
+
+    let currentTimelineData = [];
+
+    function drawTimelineCurves() {
+        const group = document.getElementById('timeline-curves-group');
+        if (!group) return;
+        group.innerHTML = '';
+
+        // Determine which month to draw
+        let activeMonth = currentMonth;
+        if (activeMonth === 'ALL' || activeMonth === 'NONE') {
+            activeMonth = '8'; // Default to August (Current Month)
+        }
+
+        const numDays = (activeMonth === '6') ? 30 : 31;
+        
+        // 1. Build timeline data dynamically
+        const data = [];
+        for (let d = 1; d <= numDays; d++) {
+            const mmStr = activeMonth < 10 ? '0' + activeMonth : activeMonth;
+            const dateStr = `${d < 10 ? '0' + d : d}/${mmStr}`;
+            const entry = {
+                day: d,
+                date_str: dateStr,
+                daily_total: 0,
+                cum_total: 0,
+                pics: {}
+            };
+            DATA.pics_list.forEach(p => {
+                entry.pics[p] = { daily: 0, cum: 0 };
+            });
+            data.push(entry);
+        }
+
+        const filteredRecords = DATA.records.filter(r => {
+            const matchPkg = (currentPkg === 'ALL') || (r.sale_package === currentPkg);
+            return matchPkg;
+        });
+
+        filteredRecords.forEach(r => {
+            if (!r.active_date) return;
+            const parts = r.active_date.split('/');
+            if (parts[0] !== activeMonth) return;
+            const day = parseInt(parts[1]);
+            if (day >= 1 && day <= numDays) {
+                const entry = data[day - 1];
+                entry.daily_total += 1;
+                if (DATA.pics_list.includes(r.pic)) {
+                    entry.pics[r.pic].daily += 1;
+                }
+            }
+        });
+
+        DATA.pics_list.forEach(p => {
+            let cum = 0;
+            for (let d = 1; d <= numDays; d++) {
+                cum += data[d - 1].pics[p].daily;
+                data[d - 1].pics[p].cum = cum;
+            }
+        });
+
+        let cumOverall = 0;
+        for (let d = 1; d <= numDays; d++) {
+            cumOverall += data[d - 1].daily_total;
+            data[d - 1].cum_total = cumOverall;
+        }
+
+        currentTimelineData = data;
+
+        // 2. Draw lines
+        DATA.pics_list.forEach(p => {
+            const points = [];
+            currentTimelineData.forEach((entry, idx) => {
+                const x = (idx / (numDays - 1)) * 1000;
+                const val = entry.pics[p].daily;
+                const y = 200 - (val / 6.0) * 180;
+                points.push({x, y});
+            });
+
+            const smoothD = generateSmoothPath(points);
+            const col = PIC_COLORS[p];
+            const safeId = p.replace(/ /g, '-');
+
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('id', `line-pic-${safeId}`);
+            path.setAttribute('class', 'timeline-pic-line');
+            path.setAttribute('d', smoothD);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', col);
+            path.setAttribute('stroke-width', '2.5');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            path.style.transition = 'stroke-width 0.3s ease, opacity 0.3s ease';
+
+            group.appendChild(path);
+        });
+
+        // 3. Update X-Axis HTML labels
+        const xAxisContainer = document.getElementById('timeline-x-axis');
+        if (xAxisContainer) {
+            const mmStr = activeMonth < 10 ? '0' + activeMonth : activeMonth;
+            xAxisContainer.innerHTML = `
+                <span>01/${mmStr}</span>
+                <span>05/${mmStr}</span>
+                <span>10/${mmStr}</span>
+                <span>15/${mmStr}</span>
+                <span>20/${mmStr}</span>
+                <span>25/${mmStr}</span>
+                <span>${numDays}/${mmStr}</span>
+            `;
+        }
+
+        // 4. Update Title
+        const titleEl = document.getElementById('timeline-chart-title');
+        if (titleEl) {
+            let monthName = activeMonth === '6' ? 'Tháng 6' : (activeMonth === '7' ? 'Tháng 7' : 'Tháng 8');
+            titleEl.innerHTML = `Tiến Độ Onboarded Loa Theo Ngày Trong Tháng hiện tại (${monthName}/2026)`;
+        }
+
+        // 5. Update timeline overall text
+        const dailyTotalEl = document.getElementById('daily-total-active');
+        if (dailyTotalEl) {
+            const totalActiveMonth = currentTimelineData[numDays - 1].cum_total;
+            dailyTotalEl.innerText = totalActiveMonth;
+        }
+
+        highlightTimelineLine(currentPic);
+    }
+
+    function highlightTimelineLine(pic) {
+        DATA.pics_list.forEach(p => {
+            const safeId = p.replace(/ /g, '-');
+            const pathEl = document.getElementById(`line-pic-${safeId}`);
+            if (pathEl) {
+                if (pic === 'ALL' || pic === p) {
+                    pathEl.classList.remove('dimmed');
+                    if (pic === p) pathEl.classList.add('highlighted');
+                    else pathEl.classList.remove('highlighted');
+                } else {
+                    pathEl.classList.add('dimmed');
+                    pathEl.classList.remove('highlighted');
+                }
+            }
+        });
+    }
+
+    function setPicFilter(pic) {
+        currentPic = (currentPic === pic) ? 'ALL' : pic;
+        syncUIControls();
+        renderDashboard();
+    }
+
+    function setPkgFilter(pkg) {
+        currentPkg = (currentPkg === pkg) ? 'ALL' : pkg;
+        syncUIControls();
+        renderDashboard();
+    }
+
+    function setMonthFilter(month) {
+        currentMonth = (currentMonth === month) ? 'ALL' : month;
+        syncUIControls();
+        renderDashboard();
+    }
+
+    function resetAllFilters() {
+        currentPic = 'ALL';
+        currentPkg = 'ALL';
+        currentMonth = 'ALL';
+        syncUIControls();
+        renderDashboard();
+    }
+
+    function syncUIControls() {
+        const selectPic = document.getElementById('select-pic');
+        const selectPkg = document.getElementById('select-pkg');
+        const selectMonth = document.getElementById('select-month');
+        if (selectPic) selectPic.value = currentPic;
+        if (selectPkg) selectPkg.value = currentPkg;
+        if (selectMonth) selectMonth.value = currentMonth;
+
+        document.getElementById('chip-all-pic')?.classList.toggle('active', currentPic === 'ALL');
+        DATA.pics_list.forEach((p, idx) => {
+            const chip = document.getElementById(`chip-pic-${idx + 1}`);
+            if (chip) chip.classList.toggle('active', currentPic === p);
+        });
+
+        // Update active highlight classes on monthly column bars
+        const monthsList = ['6', '7', '8', 'none'];
+        monthsList.forEach(m => {
+            const bar = document.getElementById(`month-bar-${m}`);
+            if (bar) {
+                const isSelected = (currentMonth === m.toUpperCase());
+                const isDimmed = (currentMonth !== 'ALL' && currentMonth !== m.toUpperCase());
+                bar.classList.toggle('selected', isSelected);
+                bar.classList.toggle('dimmed', isDimmed);
+            }
+        });
+
+        highlightTimelineLine(currentPic);
+    }
+
+    function renderDashboard() {
+        const filtered = DATA.records.filter(r => {
+            const matchPic = (currentPic === 'ALL') || (r.pic === currentPic);
+            const matchPkg = (currentPkg === 'ALL') || (r.sale_package === currentPkg);
+            let matchMonth = true;
+            if (currentMonth !== 'ALL') {
+                if (currentMonth === 'NONE') {
+                    matchMonth = !r.active_date;
+                } else {
+                    matchMonth = r.active_date && r.active_date.startsWith(currentMonth + '/');
+                }
+            }
+            return matchPic && matchPkg && matchMonth;
+        });
+
+        const resetBtn = document.getElementById('reset-filter-btn');
+        const banner = document.getElementById('filter-banner');
+        const bannerText = document.getElementById('filter-banner-text');
+
+        const hasFilter = (currentPic !== 'ALL' || currentPkg !== 'ALL' || currentMonth !== 'ALL');
+        if (resetBtn) resetBtn.style.display = hasFilter ? 'inline-flex' : 'none';
+        if (banner) banner.style.display = hasFilter ? 'flex' : 'none';
+
+        if (hasFilter && bannerText) {
+            let msg = '<i class="fa-solid fa-filter"></i> <b>Đang lọc theo:</b> ';
+            if (currentPic !== 'ALL') msg += `Sales [<b>${currentPic}</b>] `;
+            if (currentPkg !== 'ALL') msg += `Gói [<b>${currentPkg}</b>] `;
+            if (currentMonth !== 'ALL') msg += `Tháng [<b>${currentMonth === 'NONE' ? 'Khác' : 'Tháng ' + currentMonth}</b>] `;
+            msg += `— Hiển thị <b>${filtered.length} / 215</b> loa`;
+            bannerText.innerHTML = msg;
+        }
+
+        // Calculate Executive KPIs
+        const targetMonth = (currentMonth === 'ALL' || currentMonth === 'NONE') ? '8' : currentMonth;
+
+        const totalUnits = filtered.length;
+        const activeMonthCount = filtered.filter(r => r.active_date && r.active_date.startsWith(targetMonth + '/')).length;
+        const activePct = totalUnits > 0 ? (activeMonthCount / totalUnits * 100).toFixed(1) : 0;
+        const outrightUnits = filtered.filter(r => r.sale_package === 'Bán đứt').length;
+        const freeUnits = filtered.filter(r => r.sale_package !== 'Bán đứt').length;
+
+        const kpiActiveTitle = document.getElementById('kpi-active-title');
+        if (kpiActiveTitle) {
+            kpiActiveTitle.innerText = `Onboarded Tháng ${targetMonth}`;
+        }
+        const kpiActiveSub = document.getElementById('kpi-active-subtext');
+        if (kpiActiveSub) {
+            kpiActiveSub.innerText = `Onboarded thành công T${targetMonth}`;
+        }
+        const kpiRateTitle = document.getElementById('kpi-rate-title');
+        if (kpiRateTitle) {
+            kpiRateTitle.innerText = `Tỷ Lệ Onboarded T${targetMonth}`;
+        }
+
+        document.getElementById('kpi-total').innerText = totalUnits;
+        document.getElementById('kpi-active').innerText = activeMonthCount;
+        document.getElementById('kpi-active-pct').innerText = `${activePct}%`;
+
+        if (currentPic !== 'ALL') {
+            document.getElementById('kpi-top-sales').innerText = currentPic;
+            document.getElementById('kpi-top-sales-val').innerText = `${totalUnits} Loa`;
+        } else {
+            document.getElementById('kpi-top-sales').innerText = "Nguyễn Hữu Tuyến";
+            document.getElementById('kpi-top-sales-val').innerText = "60 Loa";
+        }
+
+        document.getElementById('kpi-outright').innerText = outrightUnits;
+        document.getElementById('kpi-free').innerText = `${freeUnits} Miễn Phí`;
+        document.getElementById('kpi-rate-pct').innerText = `${activePct}%`;
+        document.getElementById('kpi-rate-sub').innerText = `${activeMonthCount}/${totalUnits} thiết bị Onboarded`;
+
+        // Update Donut Chart
+        document.getElementById('donut-num').innerText = totalUnits;
+        document.getElementById('donut-free-val').innerText = freeUnits;
+        document.getElementById('donut-outright-val').innerText = outrightUnits;
+
+        const freePct = totalUnits > 0 ? (freeUnits / totalUnits * 100).toFixed(1) : 100;
+        const outrightPct = totalUnits > 0 ? (outrightUnits / totalUnits * 100).toFixed(1) : 0;
+
+        const segFree = document.getElementById('donut-seg-free');
+        const segOutright = document.getElementById('donut-seg-outright');
+        if (segFree) segFree.setAttribute('stroke-dasharray', `${freePct} ${100 - freePct}`);
+        if (segOutright) segOutright.setAttribute('stroke-dasharray', `${outrightPct} ${100 - outrightPct}`);
+
+        // Update Existing Bar Rows and Leaderboard Cards without wiping DOM
+        const salesLegendLbl = document.getElementById('sales-bar-legend-lbl');
+        if (salesLegendLbl) {
+            salesLegendLbl.innerText = `Onboarded Tháng ${targetMonth}`;
+        }
+
+        const maxVal = 65;
+        DATA.pics_list.forEach(p => {
+            const safeId = p.replace(/ /g, '-');
+            
+            // picRecords should only be filtered by Month and Package, NOT by currentPic!
+            const picRecords = DATA.records.filter(r => {
+                const matchPic = (r.pic === p);
+                const matchPkg = (currentPkg === 'ALL') || (r.sale_package === currentPkg);
+                let matchMonth = true;
+                if (currentMonth !== 'ALL') {
+                    if (currentMonth === 'NONE') {
+                        matchMonth = !r.active_date;
+                    } else {
+                        matchMonth = r.active_date && r.active_date.startsWith(currentMonth + '/');
+                    }
+                }
+                return matchPic && matchPkg && matchMonth;
+            });
+
+            const pTotal = picRecords.length;
+            const pActive = picRecords.filter(r => r.active_date && r.active_date.startsWith(targetMonth + '/')).length;
+            const pFree = picRecords.filter(r => r.sale_package !== 'Bán đứt').length;
+            const pOutright = picRecords.filter(r => r.sale_package === 'Bán đứt').length;
+            const pPct = pTotal > 0 ? Math.round((pActive / pTotal) * 100) : 0;
+
+            const totalW = Math.max(2, Math.round((pTotal / maxVal) * 100));
+            const activeW = Math.max(2, Math.round((pActive / maxVal) * 100));
+
+            const isSelected = (currentPic === p);
+            const isDimmed = (currentPic !== 'ALL' && currentPic !== p);
+
+            // Update Bar Row Elements
+            const barRow = document.getElementById(`bar-row-${safeId}`);
+            if (barRow) {
+                barRow.classList.toggle('selected', isSelected);
+                barRow.classList.toggle('dimmed', isDimmed);
+            }
+
+            const bTotVal = document.getElementById(`bar-total-val-${safeId}`);
+            const bJulVal = document.getElementById(`bar-july-val-${safeId}`);
+            const bFillTot = document.getElementById(`bar-fill-total-${safeId}`);
+            const bFillJul = document.getElementById(`bar-fill-july-${safeId}`);
+            const bTxtTot = document.getElementById(`bar-txt-total-${safeId}`);
+            const bTxtJul = document.getElementById(`bar-txt-july-${safeId}`);
+
+            const bJulLbl = document.getElementById(`bar-july-lbl-${safeId}`);
+            const bLabelTag = document.getElementById(`bar-label-tag-${safeId}`);
+
+            if (bJulLbl) bJulLbl.innerText = `Onboarded T${targetMonth}`;
+            if (bLabelTag) bLabelTag.innerText = `Onboarded T${targetMonth}`;
+
+            if (bTotVal) bTotVal.innerText = pTotal;
+            if (bJulVal) bJulVal.innerText = pActive;
+            if (bFillTot) bFillTot.style.width = `${totalW}%`;
+            if (bFillJul) bFillJul.style.width = `${activeW}%`;
+            if (bTxtTot) bTxtTot.innerText = pTotal;
+            if (bTxtJul) bTxtJul.innerText = pActive;
+
+            // Update Leaderboard Card Elements
+            const cardEl = document.getElementById(`card-pic-${safeId}`);
+            if (cardEl) {
+                cardEl.classList.toggle('selected', isSelected);
+                cardEl.classList.toggle('dimmed', isDimmed);
+            }
+
+            const cTot = document.getElementById(`card-total-${safeId}`);
+            const cJul = document.getElementById(`card-july-${safeId}`);
+            const cFree = document.getElementById(`card-free-${safeId}`);
+            const cOut = document.getElementById(`card-outright-${safeId}`);
+            const cPct = document.getElementById(`card-pct-${safeId}`);
+            const cFill = document.getElementById(`card-fill-${safeId}`);
+
+            const cardLbl = document.getElementById(`card-lbl-active-${safeId}`);
+            const ratioLbl = document.getElementById(`card-ratio-lbl-${safeId}`);
+
+            if (cTot) cTot.innerText = pTotal;
+            if (cJul) cJul.innerText = pActive;
+            if (cFree) cFree.innerText = pFree;
+            if (cOut) cOut.innerText = pOutright;
+            if (cPct) cPct.innerText = `${pPct}%`;
+            if (cFill) cFill.style.width = `${pPct}%`;
+
+            if (cardLbl) cardLbl.innerText = `Onboarded T${targetMonth}`;
+            if (ratioLbl) ratioLbl.innerText = `Tỷ lệ Onboarded Tháng ${targetMonth}`;
+        });
+        
+        // Dynamic reordering of Leaderboard Cards based on updated pTotal in descending order
+        const leaderboardContainer = document.getElementById('sales-leaderboard-container');
+        if (leaderboardContainer) {
+            const cards = Array.from(leaderboardContainer.children);
+            cards.sort((a, b) => {
+                const aPic = a.getAttribute('data-pic');
+                const bPic = b.getAttribute('data-pic');
+                const aSafeId = aPic.replace(/ /g, '-');
+                const bSafeId = bPic.replace(/ /g, '-');
+                
+                const aTotVal = parseInt(document.getElementById(`card-total-${aSafeId}`)?.innerText || '0');
+                const bTotVal = parseInt(document.getElementById(`card-total-${bSafeId}`)?.innerText || '0');
+                
+                if (bTotVal !== aTotVal) {
+                    return bTotVal - aTotVal;
+                }
+                const aActiveVal = parseInt(document.getElementById(`card-july-${aSafeId}`)?.innerText || '0');
+                const bActiveVal = parseInt(document.getElementById(`card-july-${bSafeId}`)?.innerText || '0');
+                return bActiveVal - aActiveVal;
+            });
+            
+            cards.forEach((card, idx) => {
+                leaderboardContainer.appendChild(card);
+                const rankTag = card.querySelector('.rank-tag');
+                if (rankTag) {
+                    rankTag.innerText = idx + 1;
+                }
+                if (idx === 0) {
+                    card.classList.add('top1');
+                } else {
+                    card.classList.remove('top1');
+                }
+            });
+        }
+
+        // ----------------- WoW Chart Calculation & Rendering -----------------
+        const weeksKeys = ['26', '27', '28', '29', '30', '31', '32'];
+        const weeklyValues = weeksKeys.map(w => {
+            return filtered.filter(r => r.active_date && r.week === w).length;
+        });
+
+        const maxWVal = Math.max(...weeklyValues, 10);
+        const wowBarsGroup = document.getElementById('wow-bars-group');
+        if (wowBarsGroup) {
+            let barsHtml = '';
+            const xCoords = [65, 115, 165, 215, 265, 315, 365];
+            
+            weeksKeys.forEach((w, idx) => {
+                const val = weeklyValues[idx];
+                const height = maxWVal > 0 ? (val / maxWVal) * 110 : 0;
+                const y = 130 - height;
+                const x = xCoords[idx] - 15;
+                
+                const fillGrad = w === '26' || w === '27' ? 'url(#grad-blue)' : 
+                                 w === '31' || w === '32' ? 'url(#grad-emerald)' : 'url(#grad-cyan)';
+                
+                let wowText = '';
+                if (idx > 0) {
+                    const prevVal = weeklyValues[idx - 1];
+                    if (prevVal > 0) {
+                        const pctChange = Math.round(((val - prevVal) / prevVal) * 100);
+                        wowText = pctChange >= 0 ? `+${pctChange}%` : `${pctChange}%`;
+                    } else if (val > 0) {
+                        wowText = 'New';
+                    }
+                }
+                
+                barsHtml += `
+                    <g style="cursor:pointer;">
+                        <title>Tuần ${w}: ${val} loa ${wowText ? '(' + wowText + ' WoW)' : ''}</title>
+                        <rect x="${x}" y="${y}" width="30" height="${height}" rx="3" fill="${fillGrad}" style="transition: all 0.3s;" />
+                        <text x="${xCoords[idx]}" y="${y - 6}" font-size="9" font-weight="800" fill="var(--text-primary)" text-anchor="middle">${val}</text>
+                    </g>
+                `;
+            });
+            wowBarsGroup.innerHTML = barsHtml;
+        }
+
+        // ----------------- WoW Dynamic Insights Generation -----------------
+        const wowInsightsContainer = document.getElementById('wow-insights-container');
+        if (wowInsightsContainer) {
+            let peakIdx = 0;
+            let peakVal = 0;
+            weeklyValues.forEach((val, idx) => {
+                if (val > peakVal) {
+                    peakVal = val;
+                    peakIdx = idx;
+                }
+            });
+            const peakWeek = weeksKeys[peakIdx];
+            const totalOnboardedFiltered = weeklyValues.reduce((a, b) => a + b, 0);
+            
+            const w31Val = weeklyValues[5];
+            const w32Val = weeklyValues[6];
+            let latestChangeText = '';
+            if (w31Val > 0) {
+                const pct = Math.round(((w32Val - w31Val) / w31Val) * 100);
+                latestChangeText = pct >= 0 ? `tăng <b style="color:var(--accent-emerald)">+${pct}%</b>` : `giảm <b style="color:var(--accent-amber)">${pct}%</b>`;
+            } else {
+                latestChangeText = 'mới ghi nhận';
+            }
+
+            wowInsightsContainer.innerHTML = `
+                <div style="font-size:0.75rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase; display:flex; align-items:center; gap:6px;">
+                    <i class="fa-solid fa-lightbulb" style="color:var(--accent-amber);"></i> Insight & Nhận xét
+                </div>
+                <div style="font-size:0.72rem; color:var(--text-secondary); line-height:1.45; display:flex; flex-direction:column; gap:6px;">
+                    <div>• Đạt đỉnh tăng trưởng vào <b>Tuần ${peakWeek}</b> với <b>${peakVal} loa</b> onboarded mới.</div>
+                    <div>• Tuần 32 ghi nhận <b>${w32Val} loa</b> active (${latestChangeText} so với Tuần 31).</div>
+                    <div>• Tổng số loa Onboarded lũy kế qua các tuần đạt <b>${totalOnboardedFiltered} thiết bị</b>.</div>
+                </div>
+            `;
+        }
+
+        // ----------------- Category Chart Calculation & Rendering -----------------
+        const categoryBarsContainer = document.getElementById('category-bars-container');
+        if (categoryBarsContainer) {
+            const catCounts = {};
+            filtered.forEach(r => {
+                let rawCat = r.category || 'Khác';
+                let catName = rawCat.trim();
+                if (!catName) catName = 'Khác / Chưa phân loại';
+                
+                const lowerCat = catName.toLowerCase();
+                if (lowerCat === 'tạp hoá' || lowerCat === 'tạp hóa') {
+                    catName = 'Tạp hóa';
+                } else if (lowerCat === 'quán trà sữa') {
+                    catName = 'Quán trà sữa';
+                } else if (lowerCat === 'tiệm thuốc') {
+                    catName = 'Tiệm thuốc';
+                } else if (lowerCat === 'thời trang' || lowerCat === 'quần áo') {
+                    catName = 'Thời trang';
+                } else {
+                    catName = catName.charAt(0).toUpperCase() + catName.slice(1);
+                }
+                
+                catCounts[catName] = (catCounts[catName] || 0) + 1;
+            });
+
+            const sortedCats = Object.entries(catCounts).map(([name, count]) => ({
+                name,
+                count
+            })).sort((a, b) => b.count - a.count);
+
+            const totalFilteredUnits = filtered.length;
+            let catHtml = '';
+            
+            const colorsList = [
+                'linear-gradient(90deg, #3b82f6, #0ea5e9)',
+                'linear-gradient(90deg, #10b981, #34d399)',
+                'linear-gradient(90deg, #f59e0b, #fbbf24)',
+                'linear-gradient(90deg, #8b5cf6, #a78bfa)',
+                'linear-gradient(90deg, #ec4899, #f472b6)',
+                'linear-gradient(90deg, #64748b, #94a3b8)'
+            ];
+
+            sortedCats.forEach((c, idx) => {
+                const pct = totalFilteredUnits > 0 ? (c.count / totalFilteredUnits * 100).toFixed(1) : 0;
+                const gradColor = colorsList[idx % colorsList.length];
+                
+                catHtml += `
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:16px;">
+                        <div style="width: 180px; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
+                            ${c.name}
+                        </div>
+                        <div style="flex:1; background:#f1f5f9; height:12px; border-radius:6px; overflow:hidden; position:relative;">
+                            <div style="background: ${gradColor}; height:100%; width: ${pct}%; border-radius:6px; transition: width 0.5s ease-in-out;"></div>
+                        </div>
+                        <div style="width: 130px; text-align: right; font-size: 0.78rem; font-weight: 800; color: var(--text-primary); font-family:'JetBrains Mono',monospace;">
+                            ${c.count} loa (${pct}%)
+                        </div>
+                    </div>
+                `;
+            });
+            
+            if (sortedCats.length === 0) {
+                categoryBarsContainer.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted); text-align:center; padding:10px 0;">Không có dữ liệu ngành hàng</div>';
+            } else {
+                categoryBarsContainer.innerHTML = catHtml;
+            }
+        }
+
+        // Update Chart Titles dynamically based on selected month
+        let timeSuffix = '';
+        if (currentMonth === 'ALL') {
+            timeSuffix = ' - Toàn thời gian';
+        } else if (currentMonth === 'NONE') {
+            timeSuffix = ' - Chưa Onboarded';
+        } else {
+            timeSuffix = ` - Tháng ${currentMonth}/2026`;
+        }
+
+        const tTitle = document.getElementById('timeline-chart-title');
+        if (tTitle) {
+            tTitle.innerText = `Tiến Độ Onboarded Loa Theo Ngày${timeSuffix}`;
+        }
+        const sTitle = document.getElementById('sales-chart-title');
+        if (sTitle) {
+            sTitle.innerText = `Sản Lượng Bán & Onboarded Theo Sales PIC${timeSuffix}`;
+        }
+        const dTitle = document.getElementById('donut-chart-title');
+        if (dTitle) {
+            dTitle.innerText = `Cơ Cấu Gói Bán Loa${timeSuffix}`;
+        }
+        const mTitle = document.getElementById('monthly-chart-title');
+        if (mTitle) {
+            mTitle.innerText = `Phân Bổ Số Lượng Loa Theo Tháng${timeSuffix}`;
+        }
+        const wTitle = document.getElementById('wow-chart-title');
+        if (wTitle) {
+            wTitle.innerText = `So sánh tăng giảm week on week${timeSuffix}`;
+        }
+        const cTitle = document.getElementById('category-chart-title');
+        if (cTitle) {
+            cTitle.innerText = `Tỷ Lệ Merchant Theo Ngành Hàng (Category)${timeSuffix}`;
+        }
+
+        // Re-draw timeline curves dynamically
+        drawTimelineCurves();
+    }
+
+    function setupTimelineHover() {
+        const wrapper = document.getElementById('multiline-chart-wrapper');
+        const popup = document.getElementById('timeline-popup');
+        const popupDate = document.getElementById('popup-date');
+        const popupContent = document.getElementById('popup-content');
+        const vguide = document.getElementById('hover-vguide');
+        const svgEl = document.getElementById('timeline-svg');
+
+        const dots = [
+            document.getElementById('hover-dot-1'),
+            document.getElementById('hover-dot-2'),
+            document.getElementById('hover-dot-3'),
+            document.getElementById('hover-dot-4')
+        ];
+
+        if (!wrapper || !popup || !svgEl) return;
+
+        wrapper.addEventListener('mousemove', (e) => {
+            const rect = svgEl.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const relativeX = Math.max(0, Math.min(rect.width, mouseX));
+
+            // Map mouse X relative to the SVG width
+            const pct = relativeX / rect.width;
+            const numDays = currentTimelineData.length;
+            const dayIdx = Math.min(numDays - 1, Math.max(0, Math.round(pct * (numDays - 1))));
+            const entry = currentTimelineData[dayIdx];
+
+            if (!entry) return;
+
+            // X-axis coordinate in the SVG grid (0..1000)
+            const svgX = (dayIdx / (numDays - 1)) * 1000;
+            if (vguide) {
+                vguide.setAttribute('x1', svgX);
+                vguide.setAttribute('x2', svgX);
+                vguide.style.display = 'block';
+            }
+
+            // Position Popup Tooltip (relative to wrapper)
+            const wrapperRect = wrapper.getBoundingClientRect();
+            popup.style.display = 'block';
+            let tooltipX = (e.clientX - wrapperRect.left) + 15;
+            if (tooltipX + 280 > wrapperRect.width) tooltipX = (e.clientX - wrapperRect.left) - 295;
+            popup.style.left = `${tooltipX}px`;
+            popup.style.top = `10px`;
+
+            popupDate.innerHTML = `<i class="fa-regular fa-calendar-days"></i> Ngày ${entry.date_str}/2026`;
+
+            let rowsHtml = '';
+            DATA.pics_list.forEach((p, i) => {
+                const pData = entry.pics[p];
+                const col = PIC_COLORS[p];
+
+                // Y-coordinate on the SVG (0..200)
+                const svgY = 200 - (pData.daily / 6.0) * 180;
+
+                if (dots[i]) {
+                    dots[i].setAttribute('cx', svgX);
+                    dots[i].setAttribute('cy', svgY);
+                    dots[i].style.display = 'block';
+                }
+
+                rowsHtml += `
+                <div class="popup-row">
+                    <span class="popup-pic-name">
+                        <span class="timeline-legend-dot" style="background:${col};"></span> ${p}
+                    </span>
+                    <span style="font-family:'JetBrains Mono',monospace;">
+                        <b style="color:${pData.daily > 0 ? 'var(--border-glow)' : 'inherit'};">${pData.daily} loa/ngày</b>
+                        <span style="font-size:0.75rem; opacity:0.7;"> (Tích lũy: ${pData.cum})</span>
+                    </span>
+                </div>
+                `;
+            });
+
+            rowsHtml += `
+            <div style="border-top:1px solid rgba(255,255,255,0.15); margin-top:6px; padding-top:6px; font-size:0.78rem; display:flex; justify-content:space-between;">
+                <span>Tổng Onboarded trong ngày:</span>
+                <b style="color:var(--border-glow); font-family:'JetBrains Mono',monospace;">+${entry.daily_total} loa</b>
+            </div>
+            <div style="font-size:0.75rem; opacity:0.8; display:flex; justify-content:space-between; margin-top:2px;">
+                <span>Tổng tích lũy toàn đội ngũ:</span>
+                <b style="font-family:'JetBrains Mono',monospace;">${entry.cum_total} loa</b>
+            </div>
+            `;
+
+            popupContent.innerHTML = rowsHtml;
+        });
+
+        wrapper.addEventListener('mouseleave', () => {
+            popup.style.display = 'none';
+            if (vguide) vguide.style.display = 'none';
+            dots.forEach(d => { if (d) d.style.display = 'none'; });
+        });
+    }
+
+    function roundVal(v, decimals) {
+        return Number(Math.round(v + 'e' + decimals) + 'e-' + decimals);
+    }
+
+    function exportCSV() {
+        const headers = ["ID", "Sales PIC", "Goi Ban", "Ngay Onboarded", "Model"];
+        const rows = DATA.records.map(r => [
+            `"${r.id}"`,
+            `"${r.pic}"`,
+            `"${r.sale_package}"`,
+            `"${r.active_date}"`,
+            `"${r.soundbox_model}"`
+        ]);
+
+        const csvContent = "data:text/csv;charset=utf-8,﻿" + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", `Bao_Cao_Doanh_So_Loa_Thang_7_Onboarded.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // Draw curves, bind hover & render initial states
+    drawTimelineCurves();
+    setupTimelineHover();
+    renderDashboard();
+</script>
+</body>
+</html>
